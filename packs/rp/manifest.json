@@ -1,8 +1,8 @@
 {
 	"format_version": 2,
 	"header": {
-		"description": "No description.",
-		"name": "Slasher Sword v2 [RP]",
+		"description": "Adds a chainsaw-sword called Slasher.",
+		"name": "Slasher Sword 2.0.0 [RP]",
 		"uuid": "b88d8acd-854f-43d3-a028-ee3c61add81c",
 		"version": [2, 0, 0],
 		"min_engine_version": [1, 26, 60]
