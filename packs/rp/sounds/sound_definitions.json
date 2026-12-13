@@ -87,6 +87,16 @@
 					"volume": 0.86
 				}
 			]
+		},
+
+		"slasher.slasher.dash": {
+			"category": "music",
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/dash",
+					"volume": 0.66
+				}
+			]
 		}
 	}
 }
