@@ -71,7 +71,7 @@
 					"animations": ["fp.stab.thrust"],
 					"transitions": [
 						{ "pick": "v.cd_reset" },
-						{ "idle": "q.state_time >= 0.42" },
+						{ "idle": "q.state_time >= 0.37" },
 						{ "stab.windup": "v.cd_stab_windup" },
 						{ "saw.loop": "v.cd_saw_start" }
 					],
