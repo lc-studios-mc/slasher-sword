@@ -8,11 +8,12 @@ import { scanForAttackTargets } from "../scan";
 import { StateName } from "../shared";
 import { isValidSawTarget } from "./saw";
 
-const WINDUP_DURATION = 0.45 * mc.TicksPerSecond;
-const THRUST_DURATION = 0.35 * mc.TicksPerSecond;
+const WINDUP_DURATION = 0.4 * mc.TicksPerSecond;
+const THRUST_DURATION = 0.3 * mc.TicksPerSecond;
 const LUNGE_POWER_CONSUMPTION = 20;
-const ATTACK_DAMAGE = 9;
-const ATTACK_WINDOW = 0.2 * mc.TicksPerSecond;
+const ATTACK_DAMAGE = 10;
+const ATTACK_WINDOW = 0.15 * mc.TicksPerSecond;
+const ATTACK_WINDOW_LUNGE = 0.2 * mc.TicksPerSecond;
 
 const scanSphereOffsets: mc.Vector3[] = Array.from({ length: 11 }, (_, i) => ({
 	x: 0,
@@ -46,26 +47,15 @@ export const StabThrustState: SlasherState = {
 	name: StateName.StabThrust,
 
 	onEnter({ s }) {
-		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
-			pitch: randomFloat(0.88, 0.98),
-			volume: 1.5,
-		});
-
-		s.player.startItemCooldown("slasher_stab_thrust", 2);
-
-		s.player.playAnimation("animation.slasher.slasher.player.stab.thrust");
-
-		applyCameraShake(s.player, 0.07, 0.17, "rotational");
+		s.stabAlreadyScanned = [];
+		s.stabRotation = s.player.getRotation();
 
 		const moveVec = s.player.inputInfo.getMovementVector();
-		const powerLunge =
-			!s.player.isOnGround &&
-			moveVec.y > 0.4 &&
-			s.powerState.consumePower(LUNGE_POWER_CONSUMPTION);
+		const powerLunge = moveVec.y > 0.3 && s.powerState.consumePower(LUNGE_POWER_CONSUMPTION);
 
 		const viewDir = s.player.getViewDirection();
 		const force = vec3.create();
-		force.z = powerLunge ? 1.44 : 0.4;
+		force.z = powerLunge ? 1.5 : 0.4;
 		force.y = 0.05;
 		vec3.setDirection(force, force, viewDir);
 
@@ -73,13 +63,26 @@ export const StabThrustState: SlasherState = {
 		if (powerLunge && !s.player.isGliding && yVel < 0) {
 			s.player.applyImpulse({ x: 0, y: -yVel, z: 0 });
 		}
-
 		s.player.applyImpulse(force);
 
-		if (powerLunge) s.player.startItemCooldown("slasher_stab_power_lunge", 5);
+		if (powerLunge) {
+			s.stabAttackWindow = ATTACK_WINDOW_LUNGE;
+			s.player.playSound("slasher.slasher.dash", { pitch: randomFloat(0.95, 1.0) });
+			s.player.startItemCooldown("slasher_stab_power_lunge", 5);
+		} else {
+			s.stabAttackWindow = ATTACK_WINDOW;
+		}
 
-		s.stabAlreadyScanned = [];
-		s.stabRotation = s.player.getRotation();
+		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
+			pitch: randomFloat(0.84, 0.98),
+			volume: 1.4,
+		});
+
+		s.player.startItemCooldown("slasher_stab_thrust", 2);
+
+		s.player.playAnimation("animation.slasher.slasher.player.stab.thrust");
+
+		applyCameraShake(s.player, 0.07, 0.17, "rotational");
 	},
 
 	onExit({ s }) {
@@ -96,7 +99,7 @@ export const StabThrustState: SlasherState = {
 			s.stabRotation = s.player.getRotation();
 		}
 
-		if (s.fsm.currentTick > ATTACK_WINDOW) return;
+		if (s.fsm.currentTick > s.stabAttackWindow) return;
 
 		const targets = scanForAttackTargets(s.player, {
 			maxDistance: 8,
