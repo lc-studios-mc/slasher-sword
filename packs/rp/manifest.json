@@ -14,5 +14,11 @@
 			"version": [2, 0, 0]
 		}
 	],
-	"capabilities": ["pbr"]
+	"capabilities": ["pbr"],
+	"metadata": {
+		"authors": ["LC Studios MC"],
+		"license": "CC0-1.0",
+		"url": "https://github.com/lc-studios-mc/slasher-sword-addon",
+		"product_type": "addon"
+	}
 }
