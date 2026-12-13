@@ -53,7 +53,7 @@ export const SawLoopState: SlasherState = {
 
 	onTick({ s }) {
 		if (s.fsm.currentTick > 0 && !s.isUsingItem) return StateName.SawFinish;
-		if (!s.revState.consumeRev(1)) return StateName.SawFinish;
+		if (!s.powerState.consumePower(1)) return StateName.SawFinish;
 
 		const target = s.sawTarget;
 		if (!target || !isValidSawTarget(target)) return StateName.SawFinish;

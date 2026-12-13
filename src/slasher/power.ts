@@ -1,18 +1,18 @@
 import { clamp } from "@/lib/number";
 import * as mc from "@minecraft/server";
 
-const REV_MAX = 150;
+const POWER_MAX = 150;
 
-const REV_REGEN_MAX = 30;
-const REV_REGEN_INTERVAL = 0;
-const REV_REGEN_PAUSE = 10;
+const POWER_REGEN_MAX = 30;
+const POWER_REGEN_INTERVAL = 0;
+const POWER_REGEN_PAUSE = 10;
 
-const REV_LOSS_MIN = 30;
-const REV_LOSS_INTERVAL = 8;
-const REV_LOSS_PAUSE = 70;
+const POWER_LOSS_MIN = 30;
+const POWER_LOSS_INTERVAL = 8;
+const POWER_LOSS_PAUSE = 70;
 
-export class RevState {
-	private _currentRev = 0;
+export class PowerState {
+	private _currentPower = 0;
 	private _regenPauseTtl = 0;
 	private _regenIntervalTtl = 0;
 	private _lossPauseTtl = 0;
@@ -20,65 +20,67 @@ export class RevState {
 
 	constructor(public readonly player: mc.Player) {}
 
-	get currentRev() {
-		return this._currentRev;
+	get currentPower() {
+		return this._currentPower;
 	}
 
-	set currentRev(value) {
-		this._currentRev = clamp(Math.floor(value), 0, REV_MAX);
+	set currentPower(value) {
+		this._currentPower = clamp(Math.floor(value), 0, POWER_MAX);
 	}
 
-	addRev(value: number): number {
-		this.currentRev += value;
-		this._lossPauseTtl = REV_LOSS_PAUSE;
-		return this.currentRev;
+	addPower(value: number): number {
+		this.currentPower += value;
+		this._lossPauseTtl = POWER_LOSS_PAUSE;
+		return this.currentPower;
 	}
 
-	consumeRev(value: number): boolean {
-		if (Math.floor(value) > this.currentRev) return false;
-		this.currentRev -= value;
-		this._lossPauseTtl = REV_LOSS_PAUSE;
-		this._regenPauseTtl = REV_REGEN_PAUSE;
+	consumePower(value: number): boolean {
+		if (Math.floor(value) > this.currentPower) return false;
+		this.currentPower -= value;
+		this._lossPauseTtl = POWER_LOSS_PAUSE;
+		this._regenPauseTtl = POWER_REGEN_PAUSE;
 		return true;
 	}
 
 	tick() {
-		if (this._currentRev < REV_REGEN_MAX) {
+		if (this._currentPower < POWER_REGEN_MAX) {
 			if (this._regenPauseTtl > 0) {
 				this._regenPauseTtl--;
 			} else if (this._regenIntervalTtl > 0) {
 				this._regenIntervalTtl--;
 			} else {
-				this._currentRev++;
-				if (this._currentRev < REV_REGEN_MAX) this._regenIntervalTtl = REV_REGEN_INTERVAL;
+				this._currentPower++;
+				if (this._currentPower < POWER_REGEN_MAX)
+					this._regenIntervalTtl = POWER_REGEN_INTERVAL;
 			}
 		}
 
-		if (this._currentRev > REV_LOSS_MIN) {
+		if (this._currentPower > POWER_LOSS_MIN) {
 			if (this._lossPauseTtl > 0) {
 				this._lossPauseTtl--;
 			} else if (this._lossIntervalTtl > 0) {
 				this._lossIntervalTtl--;
 			} else {
-				this._currentRev--;
-				if (this._currentRev > REV_LOSS_MIN) this._lossIntervalTtl = REV_LOSS_INTERVAL;
+				this._currentPower--;
+				if (this._currentPower > POWER_LOSS_MIN)
+					this._lossIntervalTtl = POWER_LOSS_INTERVAL;
 			}
 		}
 	}
 }
 
-const statesByPlayer = new Map<mc.Player, RevState>();
+const statesByPlayer = new Map<mc.Player, PowerState>();
 
-function getOrCreateState(player: mc.Player): RevState {
+function getOrCreateState(player: mc.Player): PowerState {
 	const existing = statesByPlayer.get(player);
 	if (existing) return existing;
 
-	const state = new RevState(player);
+	const state = new PowerState(player);
 	statesByPlayer.set(player, state);
 	return state;
 }
 
-export function getRevState(player: mc.Player): RevState {
+export function getPowerState(player: mc.Player): PowerState {
 	return getOrCreateState(player);
 }
 

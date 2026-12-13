@@ -11,7 +11,7 @@ import { StateName } from "../shared";
 
 const SLASH_DAMAGE = 6;
 const SLASH_DURATION = 0.35 * mc.TicksPerSecond;
-const REV_GAIN_ON_HIT = 5;
+const POWER_GAIN_ON_HIT = 5;
 
 const scanConfig: AttackScanConfig = {
 	maxDistance: 8,
@@ -93,7 +93,7 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 		} catch {}
 
 		if (damaged) {
-			s.revState.addRev(REV_GAIN_ON_HIT);
+			s.powerState.addPower(POWER_GAIN_ON_HIT);
 		}
 	}
 }

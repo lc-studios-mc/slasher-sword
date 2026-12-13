@@ -6,7 +6,7 @@ import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { StateName } from "../shared";
 
-const REV_CONSUMPTION_ON_POWERFUL = 30;
+const POWER_CONSUMPTION_ON_POWERFUL = 30;
 
 export const SlamReadyState: SlasherState = {
 	name: StateName.SlamReady,
@@ -73,7 +73,7 @@ export const SlamClashState: SlasherState = {
 };
 
 function performClash(s: SlasherSession) {
-	const powerful = s.revState.consumeRev(REV_CONSUMPTION_ON_POWERFUL);
+	const powerful = s.powerState.consumePower(POWER_CONSUMPTION_ON_POWERFUL);
 	const heightDiff = s.highestSlamHeight - s.slamLocation.y;
 
 	if (powerful) {

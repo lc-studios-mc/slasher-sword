@@ -4,7 +4,7 @@ import { InputBuffer } from "@/lib/input_buffer";
 import { ItemSession, registerItemSession } from "@/lib/item_session";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
-import { getRevState } from "./rev";
+import { getPowerState } from "./power";
 import { ActionName, SLASHER_TYPE_ID, StateName } from "./shared";
 import { IdleState } from "./states/idle";
 import { SawFinishState, SawLoopState } from "./states/saw";
@@ -31,7 +31,7 @@ export class SlasherSession extends ItemSession {
 
 	readonly inputBuffer = new InputBuffer<ActionName>();
 
-	readonly revState = getRevState(this.player);
+	readonly powerState = getPowerState(this.player);
 
 	highestSlamHeight = -999;
 	slamLocation: mc.Vector3 = vec3.ZERO;
@@ -57,7 +57,7 @@ export class SlasherSession extends ItemSession {
 
 		this.fsm.tick({ s: this });
 
-		this.player.onScreenDisplay.setActionBar(`§6POWER: §l${this.revState.currentRev}`);
+		this.player.onScreenDisplay.setActionBar(`§6POWER: §l${this.powerState.currentPower}`);
 	}
 
 	override onSwing(ev: mc.PlayerSwingStartAfterEvent) {
