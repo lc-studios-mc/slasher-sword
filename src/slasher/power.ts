@@ -1,7 +1,7 @@
 import { clamp } from "@/lib/number";
 import * as mc from "@minecraft/server";
 
-const POWER_MAX = 150;
+const POWER_MAX = 200;
 
 const POWER_REGEN_MAX = 30;
 const POWER_REGEN_INTERVAL = 0;
