@@ -11,7 +11,7 @@ import { StateName } from "../shared";
 
 const SLASH_DAMAGE = 6;
 const SLASH_DURATION = 0.35 * mc.TicksPerSecond;
-const POWER_GAIN_ON_HIT = 6;
+const POWER_GAIN_ON_HIT = 7;
 
 const scanConfig: AttackScanConfig = {
 	maxDistance: 8,

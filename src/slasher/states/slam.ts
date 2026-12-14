@@ -6,7 +6,7 @@ import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { StateName } from "../shared";
 
-const POWER_CONSUMPTION_ON_POWERFUL = 30;
+const POWER_CONSUMPTION_ON_POWERFUL = 50;
 
 export const SlamReadyState: SlasherState = {
 	name: StateName.SlamReady,
@@ -79,7 +79,7 @@ function performClash(s: SlasherSession) {
 	if (powerful) {
 		s.dimension.playSound("slasher.slasher.slam.clash.strong", s.slamLocation, {
 			volume: 1.5,
-			pitch: randomFloat(0.95, 1.05),
+			pitch: randomFloat(0.95, 1.05) - Math.min(0.25, heightDiff / 30),
 		});
 
 		s.dimension.spawnEntity("slasher:slam_impact", s.slamLocation);
@@ -102,7 +102,7 @@ function performClash(s: SlasherSession) {
 
 	const targets = s.dimension.getEntities({
 		location: s.slamLocation,
-		maxDistance: powerful ? Math.min(10, 4 + heightDiff / 4) : 3.4,
+		maxDistance: powerful ? Math.min(8, 4 + heightDiff / 4) : 3.4,
 		excludeTypes: [
 			"minecraft:item",
 			"minecraft:xp_orb",
@@ -135,8 +135,8 @@ function performClash(s: SlasherSession) {
 			} catch {}
 		}
 
-		const baseDamage = powerful ? 10 + Math.floor(heightDiff * 1.15) : 5;
-		const damage = isCloseOrGrounded ? baseDamage : baseDamage / 1.5;
+		const baseDamage = powerful ? 10 + Math.floor(heightDiff * 1.5) : 5;
+		const damage = isCloseOrGrounded ? baseDamage : Math.min(19, baseDamage / 1.5);
 
 		let damaged = false;
 
@@ -147,7 +147,7 @@ function performClash(s: SlasherSession) {
 			});
 
 			if (damaged && powerful) {
-				target.addEffect("slowness", 35, { amplifier: 1 });
+				target.addEffect("slowness", 40, { amplifier: 1 });
 			}
 		} catch {}
 	}

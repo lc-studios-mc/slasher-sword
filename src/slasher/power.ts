@@ -1,15 +1,15 @@
 import { clamp } from "@/lib/number";
 import * as mc from "@minecraft/server";
 
-const POWER_MAX = 200;
+const POWER_MAX = 150;
 
-const POWER_REGEN_MAX = 30;
+const POWER_REGEN_MAX = 25;
 const POWER_REGEN_INTERVAL = 0;
-const POWER_REGEN_PAUSE = 10;
+const POWER_REGEN_PAUSE = 8;
 
-const POWER_LOSS_MIN = 30;
-const POWER_LOSS_INTERVAL = 8;
-const POWER_LOSS_PAUSE = 70;
+const POWER_LOSS_MIN = 50;
+const POWER_LOSS_INTERVAL = 7;
+const POWER_LOSS_PAUSE = 60;
 
 export class PowerState {
 	private _currentPower = 0;
