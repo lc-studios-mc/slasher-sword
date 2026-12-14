@@ -10,7 +10,6 @@ import { isValidSawTarget } from "./saw";
 
 const WINDUP_DURATION = 0.35 * mc.TicksPerSecond;
 const THRUST_DURATION = 0.3 * mc.TicksPerSecond;
-const LUNGE_POWER_CONSUMPTION = 25;
 const ATTACK_DAMAGE = 10;
 const ATTACK_WINDOW = 0.15 * mc.TicksPerSecond;
 const ATTACK_WINDOW_LUNGE = 0.2 * mc.TicksPerSecond;
@@ -51,10 +50,7 @@ export const StabThrustState: SlasherState = {
 		s.stabRotation = s.player.getRotation();
 
 		const moveVec = s.player.inputInfo.getMovementVector();
-		const powerLunge =
-			!s.player.isOnGround &&
-			moveVec.y > 0.3 &&
-			s.powerState.consumePower(LUNGE_POWER_CONSUMPTION);
+		const powerLunge = !s.player.isOnGround && moveVec.y > 0.3 && s.chargeState.consumeSlot();
 
 		const viewDir = s.player.getViewDirection();
 		const force = vec3.create();
@@ -135,7 +131,7 @@ export const StabThrustState: SlasherState = {
 			} catch {}
 		}
 
-		if (s.isUsingItem) {
+		if (s.isUsingItem && s.chargeState.chargedSegments > 0) {
 			const sortOrigin = s.player.location;
 			targets.sort(
 				(a, b) =>

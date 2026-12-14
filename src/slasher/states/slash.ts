@@ -11,7 +11,6 @@ import { StateName } from "../shared";
 
 const SLASH_DAMAGE = 6;
 const SLASH_DURATION = 0.35 * mc.TicksPerSecond;
-const POWER_GAIN_ON_HIT = 7;
 
 const scanConfig: AttackScanConfig = {
 	maxDistance: 8,
@@ -74,16 +73,16 @@ export const SlashState: SlasherState = {
 function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 	if (!s.player.isValid) return;
 
+	let damagedAny = false;
+
 	for (const target of targets) {
 		if (!target.isValid) continue;
 
 		const lastYVel = target.getVelocity().y;
 
-		let damaged = false;
-
 		try {
 			const damage = calculateReducedDamage(target, SLASH_DAMAGE);
-			damaged = target.applyDamage(damage, {
+			damagedAny = target.applyDamage(damage, {
 				cause: mc.EntityDamageCause.override,
 				damagingEntity: s.player,
 			});
@@ -91,11 +90,9 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 			target.applyKnockback({ x: 0, z: 0 }, 0);
 			target.applyImpulse({ x: 0, y: lastYVel, z: 0 });
 		} catch {}
-
-		if (damaged) {
-			s.powerState.addPower(POWER_GAIN_ON_HIT);
-		}
 	}
+
+	if (damagedAny) s.chargeState.gainSegment();
 }
 
 const slashTrailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.15, z: 1.4 }];

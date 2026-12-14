@@ -1,10 +1,5 @@
 import type { SlasherState } from "../shared";
-import {
-	applyCameraShake,
-	getClosestPointOnAABB,
-	getFaceFrontLocation,
-	getLookAtRotation,
-} from "@/lib/misc";
+import { applyCameraShake, getFaceFrontLocation, getLookAtRotation } from "@/lib/misc";
 import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
@@ -17,6 +12,8 @@ export function isValidSawTarget(entity: mc.Entity): boolean {
 	const health = entity.getComponent(mc.EntityComponentTypes.Health);
 	return health !== undefined && health.currentValue > 0;
 }
+
+const CHARGE_SEGMENT_CONSUMPTION_INTERVAL = 5;
 
 export const SawLoopState: SlasherState = {
 	name: StateName.SawLoop,
@@ -53,7 +50,12 @@ export const SawLoopState: SlasherState = {
 
 	onTick({ s }) {
 		if (s.fsm.currentTick > 0 && !s.isUsingItem) return StateName.SawFinish;
-		if (!s.powerState.consumePower(1)) return StateName.SawFinish;
+
+		if (s.fsm.currentTick % CHARGE_SEGMENT_CONSUMPTION_INTERVAL === 0) {
+			s.chargeState.consumeSegment();
+		}
+
+		if (s.chargeState.chargedSegments <= 0) return StateName.SawFinish;
 
 		const target = s.sawTarget;
 		if (!target || !isValidSawTarget(target)) return StateName.SawFinish;
@@ -84,14 +86,7 @@ export const SawLoopState: SlasherState = {
 			applyCameraShake(s.player, 0.08, 0.15, "rotational");
 		}
 
-		const damage =
-			s.fsm.currentTick >= 60
-				? 2
-				: s.fsm.currentTick >= 40
-					? 1.5
-					: s.fsm.currentTick >= 20
-						? 1.25
-						: 1;
+		const damage = s.fsm.currentTick > 12 ? 2 : 1;
 
 		let damaged = false;
 		try {
