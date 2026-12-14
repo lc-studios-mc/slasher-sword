@@ -8,8 +8,8 @@ import { scanForAttackTargets } from "../scan";
 import { StateName } from "../shared";
 import { isValidSawTarget } from "./saw";
 
-const WINDUP_DURATION = 0.35 * mc.TicksPerSecond;
-const THRUST_DURATION = 0.3 * mc.TicksPerSecond;
+const WINDUP_DURATION = 0.3 * mc.TicksPerSecond;
+const THRUST_DURATION = 0.35 * mc.TicksPerSecond;
 const ATTACK_DAMAGE = 8;
 const ATTACK_DAMAGE_POWERFUL = 16;
 const ATTACK_WINDOW = 0.15 * mc.TicksPerSecond;
