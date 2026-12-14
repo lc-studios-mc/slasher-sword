@@ -4,9 +4,9 @@ export class ChargeState {
 	static readonly SLOT_COUNT = 5;
 	static readonly SEGMENTS_PER_SLOT = 3;
 	static readonly SEGMENT_COUNT = this.SEGMENTS_PER_SLOT * this.SLOT_COUNT;
-	private static readonly SEGMENT_REGEN_LIMIT = 1 * this.SEGMENTS_PER_SLOT;
-	private static readonly SEGMENT_REGEN_INTERVAL = 8;
-	private static readonly SEGMENT_REGEN_WAIT = 8;
+	private static readonly SEGMENT_REGEN_LIMIT = 2 * this.SEGMENTS_PER_SLOT;
+	private static readonly SEGMENT_REGEN_INTERVAL = 5;
+	private static readonly SEGMENT_REGEN_WAIT = 20;
 	private static readonly SEGMENT_DECAY_INTERVAL = 50;
 	private static readonly KEEP_PARTIAL_ON_CONSUME = false;
 
