@@ -10,8 +10,8 @@ import { isValidSawTarget } from "./saw";
 
 const WINDUP_DURATION = 0.3 * mc.TicksPerSecond;
 const THRUST_DURATION = 0.35 * mc.TicksPerSecond;
-const ATTACK_DAMAGE = 8;
-const ATTACK_DAMAGE_POWERFUL = 16;
+const ATTACK_DAMAGE = 10;
+const ATTACK_DAMAGE_POWERFUL = 15;
 const ATTACK_WINDOW = 0.15 * mc.TicksPerSecond;
 const ATTACK_WINDOW_POWERFUL = 0.25 * mc.TicksPerSecond;
 
