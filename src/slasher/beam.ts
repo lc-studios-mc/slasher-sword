@@ -10,60 +10,98 @@ const BEAM_LIFETIME = 2 * mc.TicksPerSecond;
 /** Initial roll of the crescent in degrees, before it starts spinning. 0 is flat, -90 is fully upright. */
 const BEAM_ROLL = -78;
 
+const BEAM_OFFSETS: readonly mc.Vector3[] = [
+	{ x: 0, y: 0, z: 0 },
+	{ x: 0.2, y: 0.5, z: 0 },
+	{ x: -0.5, y: 0.2, z: 0 },
+	{ x: -0.2, y: -0.5, z: 0 },
+	{ x: 0.5, y: -0.2, z: 0 },
+];
+
 type BeamInfo = {
 	shooter: mc.Player;
+	mainId: string;
+	projectilesById: Map<string, mc.Entity>;
+	/** Shared by all projectiles, so that each target is only damaged once per beam. */
 	hitEntityIds: Set<string>;
 };
 
-const beamsById = new Map<string, BeamInfo>();
+const beamsByProjectileId = new Map<string, BeamInfo>();
 
 export function shootUppercutBeam(shooter: mc.Player): void {
 	const rot = shooter.getRotation();
-	const beam = shooter.dimension.spawnEntity(BEAM_TYPE_ID, getFaceFrontLocation(shooter, 0.6));
-	const beamId = beam.id;
+	const origin = getFaceFrontLocation(shooter, 0.6);
+	const locations = vec3.resolveLocalOffsets([] as mc.Vector3[], origin, rot, BEAM_OFFSETS);
+	const projectiles = locations.map((loc) => shooter.dimension.spawnEntity(BEAM_TYPE_ID, loc));
+	const main = projectiles[0]!;
 
-	beamsById.set(beamId, { shooter, hitEntityIds: new Set() });
+	const info: BeamInfo = {
+		shooter,
+		mainId: main.id,
+		projectilesById: new Map(projectiles.map((projectile) => [projectile.id, projectile])),
+		hitEntityIds: new Set(),
+	};
 
-	beam.setProperty("slasher:rot_x", rot.x);
-	beam.setProperty("slasher:rot_y", rot.y);
-	beam.setProperty("slasher:rot_z", BEAM_ROLL);
+	main.setProperty("slasher:rot_x", rot.x);
+	main.setProperty("slasher:rot_y", rot.y);
+	main.setProperty("slasher:rot_z", BEAM_ROLL);
 
 	const velocity = vec3.create();
 	vec3.setLength(velocity, shooter.getViewDirection(), BEAM_SPEED);
 
-	const projectile = beam.getComponent(mc.EntityComponentTypes.Projectile)!;
-	projectile.owner = shooter;
-	projectile.shoot(velocity);
+	for (const projectile of projectiles) {
+		beamsByProjectileId.set(projectile.id, info);
+
+		const component = projectile.getComponent(mc.EntityComponentTypes.Projectile)!;
+		component.owner = shooter;
+		component.shoot(velocity);
+	}
 
 	mc.system.run(() => {
-		if (beam.isValid) beam.setProperty("slasher:visible", true);
+		if (main.isValid) main.setProperty("slasher:visible", true);
 	});
 
 	mc.system.runTimeout(() => {
-		if (!beam.isValid) return;
-
-		// Got stuck right after being shot
-		if (vec3.length(beam.getVelocity()) <= 0.1) {
-			removeBeam(beam, "slasher:uppercut_beam_vanish");
+		for (const [id, projectile] of info.projectilesById) {
+			// Got stuck right after being shot
+			if (projectile.isValid && vec3.length(projectile.getVelocity()) <= 0.1) {
+				stopProjectile(info, id, "slasher:uppercut_beam_vanish");
+			}
 		}
 	}, 2);
 
 	mc.system.runTimeout(() => {
-		beamsById.delete(beamId);
-		removeBeam(beam, "slasher:uppercut_beam_vanish");
+		removeBeam(info, "slasher:uppercut_beam_vanish");
 	}, BEAM_LIFETIME);
 }
 
-function removeBeam(beam: mc.Entity, particleId: string): void {
-	if (!beam.isValid) return;
+/** Ends the whole beam if the projectile is the main one, otherwise silently removes just that projectile. */
+function stopProjectile(info: BeamInfo, projectileId: string, particleId: string): void {
+	if (projectileId === info.mainId) removeBeam(info, particleId);
+	else removeProjectile(info, projectileId);
+}
 
-	try {
-		beam.dimension.spawnParticle(particleId, beam.location);
-	} catch {
-		// Location may be unloaded
+function removeBeam(info: BeamInfo, particleId: string): void {
+	const main = info.projectilesById.get(info.mainId);
+
+	if (main?.isValid) {
+		try {
+			main.dimension.spawnParticle(particleId, main.location);
+		} catch {
+			// Location may be unloaded
+		}
 	}
 
-	beam.remove();
+	for (const id of info.projectilesById.keys()) removeProjectile(info, id);
+}
+
+function removeProjectile(info: BeamInfo, projectileId: string): void {
+	const projectile = info.projectilesById.get(projectileId);
+
+	beamsByProjectileId.delete(projectileId);
+	info.projectilesById.delete(projectileId);
+
+	if (projectile?.isValid) projectile.remove();
 }
 
 function canHitEntity(shooter: mc.Player, target: mc.Entity): boolean {
@@ -79,16 +117,16 @@ function canHitEntity(shooter: mc.Player, target: mc.Entity): boolean {
 }
 
 mc.world.afterEvents.projectileHitBlock.subscribe((ev) => {
-	if (!ev.projectile.isValid || !beamsById.has(ev.projectile.id)) return;
+	if (!ev.projectile.isValid) return;
 
-	beamsById.delete(ev.projectile.id);
-	removeBeam(ev.projectile, "slasher:uppercut_beam_burst");
+	const info = beamsByProjectileId.get(ev.projectile.id);
+	if (info) stopProjectile(info, ev.projectile.id, "slasher:uppercut_beam_burst");
 });
 
 mc.world.afterEvents.projectileHitEntity.subscribe((ev) => {
 	if (!ev.projectile.isValid) return;
 
-	const info = beamsById.get(ev.projectile.id);
+	const info = beamsByProjectileId.get(ev.projectile.id);
 	// The shooter may have left while the beam was in flight
 	if (!info || !info.shooter.isValid) return;
 
