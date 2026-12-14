@@ -73,16 +73,18 @@ export const SlashState: SlasherState = {
 function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 	if (!s.player.isValid) return;
 
-	let damagedAny = false;
+	let damagedCount = 0;
 
 	for (const target of targets) {
 		if (!target.isValid) continue;
 
 		const lastYVel = target.getVelocity().y;
 
+		let damaged = false;
+
 		try {
 			const damage = calculateReducedDamage(target, SLASH_DAMAGE);
-			damagedAny = target.applyDamage(damage, {
+			damaged = target.applyDamage(damage, {
 				cause: mc.EntityDamageCause.override,
 				damagingEntity: s.player,
 			});
@@ -90,9 +92,12 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 			target.applyKnockback({ x: 0, z: 0 }, 0);
 			target.applyImpulse({ x: 0, y: lastYVel, z: 0 });
 		} catch {}
+
+		if (damaged) damagedCount++;
 	}
 
-	if (damagedAny) s.chargeState.gainSegment();
+	if (damagedCount >= 1) s.chargeState.gainSegment();
+	if (damagedCount >= 2) s.chargeState.gainSegment();
 }
 
 const slashTrailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.15, z: 1.4 }];
