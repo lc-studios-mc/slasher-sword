@@ -10,9 +10,10 @@ import { isValidSawTarget } from "./saw";
 
 const WINDUP_DURATION = 0.35 * mc.TicksPerSecond;
 const THRUST_DURATION = 0.3 * mc.TicksPerSecond;
-const ATTACK_DAMAGE = 10;
+const ATTACK_DAMAGE = 8;
+const ATTACK_DAMAGE_POWERFUL = 16;
 const ATTACK_WINDOW = 0.15 * mc.TicksPerSecond;
-const ATTACK_WINDOW_LUNGE = 0.2 * mc.TicksPerSecond;
+const ATTACK_WINDOW_POWERFUL = 0.25 * mc.TicksPerSecond;
 
 const scanSphereOffsets: mc.Vector3[] = Array.from({ length: 11 }, (_, i) => ({
 	x: 0,
@@ -54,7 +55,7 @@ export const StabThrustState: SlasherState = {
 
 		const viewDir = s.player.getViewDirection();
 		const force = vec3.create();
-		force.z = powerLunge ? 1.43 : 0.4;
+		force.z = powerLunge ? 1.5 : 0.4;
 		force.y = 0.05;
 		vec3.setDirection(force, force, viewDir);
 
@@ -64,12 +65,11 @@ export const StabThrustState: SlasherState = {
 		}
 		s.player.applyImpulse(force);
 
+		s.stabPowerful = powerLunge;
+
 		if (powerLunge) {
-			s.stabAttackWindow = ATTACK_WINDOW_LUNGE;
 			s.player.playSound("slasher.slasher.dash", { pitch: randomFloat(0.95, 1.0) });
-			s.player.startItemCooldown("slasher_stab_power_lunge", 5);
-		} else {
-			s.stabAttackWindow = ATTACK_WINDOW;
+			s.player.startItemCooldown("slasher_stab_power_lunge", 8);
 		}
 
 		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
@@ -98,7 +98,9 @@ export const StabThrustState: SlasherState = {
 			s.stabRotation = s.player.getRotation();
 		}
 
-		if (s.fsm.currentTick > s.stabAttackWindow) return;
+		const attackWindow = s.stabPowerful ? ATTACK_WINDOW_POWERFUL : ATTACK_WINDOW;
+
+		if (s.fsm.currentTick > attackWindow) return;
 
 		const targets = scanForAttackTargets(s.player, {
 			maxDistance: 8,
@@ -119,11 +121,13 @@ export const StabThrustState: SlasherState = {
 
 		applyCameraShake(s.player, 0.09, 0.11, "rotational");
 
+		const baseDamage = s.stabPowerful ? ATTACK_DAMAGE_POWERFUL : ATTACK_DAMAGE;
+
 		for (const target of targets) {
 			s.stabAlreadyScanned.push(target);
 
 			try {
-				const damage = calculateReducedDamage(target, ATTACK_DAMAGE);
+				const damage = calculateReducedDamage(target, baseDamage);
 				target.applyDamage(damage, {
 					cause: mc.EntityDamageCause.override,
 					damagingEntity: s.player,

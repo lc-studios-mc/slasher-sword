@@ -35,7 +35,7 @@ export class SlasherSession extends ItemSession {
 	highestSlamHeight = -999;
 	slamLocation: mc.Vector3 = vec3.ZERO;
 	stabRotation: mc.Vector2 = { x: 0, y: 0 };
-	stabAttackWindow = 0;
+	stabPowerful = false;
 	stabAlreadyScanned: mc.Entity[] = [];
 	stabPending = false;
 	sawTarget: mc.Entity | null = null;
