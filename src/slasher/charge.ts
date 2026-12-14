@@ -1,7 +1,7 @@
 import * as mc from "@minecraft/server";
 
 export class ChargeState {
-	static readonly SLOT_COUNT = 5;
+	static readonly SLOT_COUNT = 6;
 	static readonly SEGMENTS_PER_SLOT = 3;
 	static readonly SEGMENT_COUNT = this.SEGMENTS_PER_SLOT * this.SLOT_COUNT;
 	private static readonly SEGMENT_REGEN_LIMIT = 2 * this.SEGMENTS_PER_SLOT;
