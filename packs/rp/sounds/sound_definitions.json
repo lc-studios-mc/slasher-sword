@@ -29,6 +29,28 @@
 			]
 		},
 
+		"slasher.slasher.beam.woosh": {
+			"category": "hostile",
+			"max_distance": null,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/beam_woosh",
+					"volume": 1.0
+				}
+			]
+		},
+
+		"slasher.slasher.hitmarker": {
+			"category": "music",
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/hitmarker",
+					"volume": 0.7
+				}
+			]
+		},
+
 		"slasher.slasher.slam.clash.strong": {
 			"category": "hostile",
 			"max_distance": 18.0,

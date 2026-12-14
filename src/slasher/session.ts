@@ -11,6 +11,7 @@ import { SawFinishState, SawLoopState } from "./states/saw";
 import { SlamClashState, SlamReadyState } from "./states/slam";
 import { SlashState } from "./states/slash";
 import { StabThrustState, StabWindupState } from "./states/stab";
+import { UppercutState, UppercutWindupState } from "./states/uppercut";
 
 /** Pitch in degrees (positive is down) from which an airborne attack becomes a slam. */
 const SLAM_MIN_PITCH = 55;
@@ -23,6 +24,8 @@ export class SlasherSession extends ItemSession {
 		{
 			[StateName.Idle]: IdleState,
 			[StateName.Slash]: SlashState,
+			[StateName.UppercutWindup]: UppercutWindupState,
+			[StateName.Uppercut]: UppercutState,
 			[StateName.SlamReady]: SlamReadyState,
 			[StateName.SlamClash]: SlamClashState,
 			[StateName.StabWindup]: StabWindupState,
@@ -76,6 +79,15 @@ export class SlasherSession extends ItemSession {
 			return;
 		}
 
+		if (this.isSneakInputActive()) {
+			if (this.fsm.currentState === IdleState) {
+				this.fsm.changeState(StateName.UppercutWindup, { s: this });
+			} else {
+				this.inputBuffer.push(ActionName.Uppercut);
+			}
+			return;
+		}
+
 		if (this.fsm.currentState === IdleState) {
 			this.fsm.changeState(StateName.Slash, { s: this });
 		} else {
@@ -98,6 +110,14 @@ export class SlasherSession extends ItemSession {
 		this.stabPending = false;
 	}
 
+	/** Checks the raw button too, in case it's held without the player actually crouching (e.g. while flying). */
+	private isSneakInputActive(): boolean {
+		return (
+			this.player.isSneaking ||
+			this.player.inputInfo.getButtonState(mc.InputButton.Sneak) === mc.ButtonState.Pressed
+		);
+	}
+
 	processInputBuffer() {
 		// A buffered slam is dropped if the player has landed in the meantime
 		if (this.inputBuffer.consume(ActionName.Slam) && !this.player.isOnGround) {
@@ -107,6 +127,11 @@ export class SlasherSession extends ItemSession {
 
 		if (this.stabPending) {
 			this.fsm.changeState(StateName.StabWindup, { s: this });
+			return;
+		}
+
+		if (this.inputBuffer.consume(ActionName.Uppercut)) {
+			this.fsm.changeState(StateName.UppercutWindup, { s: this });
 			return;
 		}
 

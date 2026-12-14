@@ -1,0 +1,42 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.slasher.uppercut_beam.rotation": {
+			"loop": true,
+			"bones": {
+				"yaw": {
+					"rotation": [0, "v.rot_y", 0]
+				},
+				"pitch": {
+					"rotation": ["v.rot_x", 0, 0]
+				},
+				"roll": {
+					"rotation": [0, 0, "v.rot_z"]
+				}
+			}
+		},
+		"animation.slasher.uppercut_beam.spin": {
+			"loop": true,
+			"animation_length": 1.7083,
+			"bones": {
+				"roll": {
+					"rotation": {
+						"0.0": [0, 0, 0],
+						"1.7083": [0, 0, -360]
+					}
+				}
+			}
+		},
+		"animation.slasher.uppercut_beam.trail": {
+			"loop": true,
+			"animation_length": 1,
+			"particle_effects": {
+				"0.0": [
+					{ "effect": "trail", "locator": "beam_trail_locator_1" },
+					{ "effect": "trail", "locator": "beam_trail_locator_2" },
+					{ "effect": "trail", "locator": "beam_trail_locator_3" }
+				]
+			}
+		}
+	}
+}

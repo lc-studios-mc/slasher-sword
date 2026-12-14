@@ -11,7 +11,8 @@
 						{ "slash.1": "v.cd_slash_1" },
 						{ "slash.2": "v.cd_slash_2" },
 						{ "slam.ready": "v.cd_slam_ready" },
-						{ "stab.windup": "v.cd_stab_windup" }
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
 					]
 				},
 
@@ -22,7 +23,8 @@
 						{ "slash.1": "v.cd_slash_1" },
 						{ "slash.2": "v.cd_slash_2" },
 						{ "slam.ready": "v.cd_slam_ready" },
-						{ "stab.windup": "v.cd_stab_windup" }
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
 					]
 				},
 
@@ -32,7 +34,8 @@
 					"on_exit": ["v.slash_anim_update = false;"],
 					"transitions": [
 						{ "pick": "v.cd_reset || q.state_time >= 0.35" },
-						{ "slash.2": "v.cd_slash_2" }
+						{ "slash.2": "v.cd_slash_2" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
 					]
 				},
 
@@ -42,8 +45,28 @@
 					"on_exit": ["v.slash_anim_update = false;"],
 					"transitions": [
 						{ "pick": "v.cd_reset || q.state_time >= 0.35" },
-						{ "slash.1": "v.cd_slash_1" }
+						{ "slash.1": "v.cd_slash_1" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
 					]
+				},
+
+				"uppercut.windup": {
+					"animations": ["fp.uppercut.windup"],
+					"transitions": [{ "pick": "v.cd_reset" }, { "uppercut": "v.cd_uppercut" }],
+					"blend_transition": 0.03
+				},
+
+				"uppercut": {
+					"animations": ["fp.uppercut"],
+					"transitions": [
+						{ "pick": "v.cd_reset || q.state_time >= 0.42" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" },
+						{ "slash.1": "v.cd_slash_1" },
+						{ "slash.2": "v.cd_slash_2" },
+						{ "slam.ready": "v.cd_slam_ready" },
+						{ "stab.windup": "v.cd_stab_windup" }
+					],
+					"blend_transition": 0.04
 				},
 
 				"slam.ready": {
@@ -54,7 +77,10 @@
 
 				"slam.clash": {
 					"animations": ["fp.slam.clash"],
-					"transitions": [{ "pick": "v.cd_reset || q.all_animations_finished" }],
+					"transitions": [
+						{ "pick": "v.cd_reset || q.all_animations_finished" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					],
 					"blend_transition": 0.15
 				},
 
@@ -73,7 +99,8 @@
 						{ "pick": "v.cd_reset" },
 						{ "idle": "q.state_time >= 0.42" },
 						{ "stab.windup": "v.cd_stab_windup" },
-						{ "saw.loop": "v.cd_saw_start" }
+						{ "saw.loop": "v.cd_saw_start" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
 					],
 					"blend_transition": 0.13
 				},
@@ -89,7 +116,8 @@
 					"transitions": [
 						{ "pick": "v.cd_reset" },
 						{ "idle": "q.all_animations_finished" },
-						{ "stab.windup": "v.cd_stab_windup" }
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
 					],
 					"blend_transition": 0.14
 				}

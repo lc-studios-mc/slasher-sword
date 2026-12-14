@@ -7,12 +7,15 @@ export type ActionName = (typeof ActionName)[keyof typeof ActionName];
 export const ActionName = {
 	Slash: "slash",
 	Slam: "slam",
+	Uppercut: "uppercut",
 } as const;
 
 export type StateName = (typeof StateName)[keyof typeof StateName];
 export const StateName = {
 	Idle: "idle",
 	Slash: "slash",
+	UppercutWindup: "uppercutWindup",
+	Uppercut: "uppercut",
 	SlamReady: "slamReady",
 	SlamClash: "slamClash",
 	StabWindup: "stabWindup",
