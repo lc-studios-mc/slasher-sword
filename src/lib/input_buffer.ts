@@ -2,7 +2,7 @@ import * as mc from "@minecraft/server";
 
 type QueuedAction<TAction extends string> = {
 	action: TAction;
-	tick: number;
+	expiresAt: number;
 };
 
 export class InputBuffer<TAction extends string = string> {
@@ -10,12 +10,12 @@ export class InputBuffer<TAction extends string = string> {
 
 	constructor(private readonly bufferWindow = 2) {}
 
-	push(action: TAction) {
-		this.queue.push({ action, tick: mc.system.currentTick });
+	push(action: TAction, window = this.bufferWindow) {
+		this.queue.push({ action, expiresAt: mc.system.currentTick + window });
 	}
 
 	prune() {
-		this.queue = this.queue.filter((i) => mc.system.currentTick - i.tick <= this.bufferWindow);
+		this.queue = this.queue.filter((i) => mc.system.currentTick <= i.expiresAt);
 	}
 
 	consume(action: TAction): boolean {

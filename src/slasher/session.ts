@@ -12,6 +12,10 @@ import { SlamClashState, SlamReadyState } from "./states/slam";
 import { SlashState } from "./states/slash";
 import { StabThrustState, StabWindupState } from "./states/stab";
 
+/** Pitch in degrees (positive is down) from which an airborne attack becomes a slam. */
+const SLAM_MIN_PITCH = 55;
+const SLAM_BUFFER_TICKS = 8;
+
 registerItemSession(SLASHER_TYPE_ID, (ctx) => new SlasherSession(ctx));
 
 export class SlasherSession extends ItemSession {
@@ -61,17 +65,16 @@ export class SlasherSession extends ItemSession {
 	}
 
 	override onSwing(ev: mc.PlayerSwingStartAfterEvent) {
-		if (
-			!ev.player.isOnGround &&
-			(ev.player.isSneaking ||
-				ev.player.inputInfo.getButtonState(mc.InputButton.Sneak) === mc.ButtonState.Pressed)
-		) {
-			if (this.fsm.currentState === IdleState)
+		if (ev.swingSource !== mc.EntitySwingSource.Attack) return;
+
+		if (!ev.player.isOnGround && ev.player.getRotation().x >= SLAM_MIN_PITCH) {
+			if (this.fsm.currentState === IdleState) {
 				this.fsm.changeState(StateName.SlamReady, { s: this });
+			} else {
+				this.inputBuffer.push(ActionName.Slam, SLAM_BUFFER_TICKS);
+			}
 			return;
 		}
-
-		if (ev.swingSource !== mc.EntitySwingSource.Attack) return;
 
 		if (this.fsm.currentState === IdleState) {
 			this.fsm.changeState(StateName.Slash, { s: this });
@@ -96,6 +99,12 @@ export class SlasherSession extends ItemSession {
 	}
 
 	processInputBuffer() {
+		// A buffered slam is dropped if the player has landed in the meantime
+		if (this.inputBuffer.consume(ActionName.Slam) && !this.player.isOnGround) {
+			this.fsm.changeState(StateName.SlamReady, { s: this });
+			return;
+		}
+
 		if (this.stabPending) {
 			this.fsm.changeState(StateName.StabWindup, { s: this });
 			return;
