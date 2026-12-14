@@ -32,7 +32,7 @@ export const UppercutWindupState: SlasherState = {
 		s.player.startItemCooldown("slasher_uppercut_windup", 2);
 
 		s.dimension.playSound("slasher.slasher.stab.windup", getFaceFrontLocation(s.player), {
-			pitch: randomFloat(0.85, 0.95),
+			pitch: randomFloat(0.95, 1.0),
 			volume: 1.5,
 		});
 
