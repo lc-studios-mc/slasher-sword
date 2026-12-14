@@ -71,8 +71,8 @@ export const SlamClashState: SlasherState = {
 };
 
 function performClash(s: SlasherSession) {
+	const powerful = s.chargeState.consumeSlot();
 	const heightDiff = s.highestSlamHeight - s.slamLocation.y;
-	const powerful = heightDiff > 3.5 && s.chargeState.consumeSlot();
 
 	if (powerful) {
 		s.dimension.playSound("slasher.slasher.slam.clash.strong", s.slamLocation, {
