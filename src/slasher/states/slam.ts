@@ -101,11 +101,9 @@ function performClash(s: SlasherSession) {
 		applyCameraShake(s.player, 0.1, 0.3, "rotational");
 	}
 
-	s.player.addEffect("slowness", 15, { amplifier: 0, showParticles: false });
-
 	const targets = s.dimension.getEntities({
 		location: s.slamLocation,
-		maxDistance: powerful ? Math.min(10, 4 + heightDiff / 4) : 3.4,
+		maxDistance: powerful ? Math.min(10, 5.2 + heightDiff / 5) : 3.5,
 		excludeTypes: [
 			"minecraft:item",
 			"minecraft:xp_orb",
@@ -119,7 +117,9 @@ function performClash(s: SlasherSession) {
 	for (const target of targets) {
 		if (target === s.player) continue;
 
-		if (target instanceof mc.Player) {
+		const isTargetPlayer = target instanceof mc.Player;
+
+		if (isTargetPlayer) {
 			if (!mc.world.gameRules.pvp) continue;
 			if (isCreativeOrSpectator(target)) continue;
 		}
@@ -152,7 +152,9 @@ function performClash(s: SlasherSession) {
 			});
 
 			if (damaged && powerful) {
-				target.addEffect("slowness", 40, { amplifier: 1 });
+				target.addEffect("slowness", isTargetPlayer ? 30 : 60, {
+					amplifier: isTargetPlayer ? 1 : 2,
+				});
 			}
 		} catch {}
 
