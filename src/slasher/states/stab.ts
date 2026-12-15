@@ -126,13 +126,19 @@ export const StabThrustState: SlasherState = {
 		for (const target of targets) {
 			s.stabAlreadyScanned.push(target);
 
+			let damaged = false;
+
 			try {
 				const damage = calculateReducedDamage(target, baseDamage);
-				target.applyDamage(damage, {
+				damaged = target.applyDamage(damage, {
 					cause: mc.EntityDamageCause.override,
 					damagingEntity: s.player,
 				});
 			} catch {}
+
+			if (damaged) {
+				s.dimension.spawnParticle("slasher:saw_burst_emitter", target.getAABB().center);
+			}
 		}
 
 		if (s.isUsingItem && s.chargeState.chargedSegments > 0) {
