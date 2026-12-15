@@ -21,10 +21,13 @@ export const SlamReadyState: SlasherState = {
 		s.player.playAnimation("animation.slasher.slasher.player.slam.ready");
 
 		s.highestSlamHeight = s.player.location.y;
+
+		// unly a use press made during the fall should cancel the slam
+		s.stabPending = false;
 	},
 
 	onTick({ s }) {
-		s.player.startItemCooldown("slasher_slam_fall", 2);
+		s.player.startItemCooldown("slasher_slam_fall", 4);
 
 		if (s.fsm.currentTick >= 8 && s.fsm.currentTick % 4 === 0) {
 			s.player.playAnimation("animation.slasher.slasher.player.slam.fall");
@@ -49,6 +52,8 @@ export const SlamReadyState: SlasherState = {
 		if (s.player.isOnGround || blockBelow) {
 			return StateName.SlamClash;
 		}
+
+		if (s.stabPending) return StateName.StabWindup;
 	},
 };
 

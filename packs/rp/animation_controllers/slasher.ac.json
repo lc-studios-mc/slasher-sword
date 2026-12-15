@@ -71,7 +71,11 @@
 
 				"slam.ready": {
 					"animations": ["fp.slam.ready"],
-					"transitions": [{ "pick": "v.cd_reset" }, { "slam.clash": "v.cd_slam_clash" }],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "slam.clash": "v.cd_slam_clash" },
+						{ "stab.windup": "v.cd_stab_windup" }
+					],
 					"blend_transition": 0.04
 				},
 
