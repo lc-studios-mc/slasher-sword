@@ -7,7 +7,7 @@ import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { scanForAttackTargets } from "../scan";
-import { StateName } from "../shared";
+import { HitMove, StateName } from "../shared";
 
 const SLASH_DAMAGE = 6;
 const SLASH_DURATION = 0.35 * mc.TicksPerSecond;
@@ -98,6 +98,7 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 
 	if (damagedCount >= 1) s.chargeState.gainSegment();
 	if (damagedCount >= 2) s.chargeState.gainSegment();
+	if (damagedCount >= 1) s.chargeState.registerHit(HitMove.Slash);
 }
 
 const slashTrailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.15, z: 1.4 }];

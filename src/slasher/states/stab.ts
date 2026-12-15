@@ -5,7 +5,7 @@ import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { scanForAttackTargets } from "../scan";
-import { StateName } from "../shared";
+import { HitMove, StateName } from "../shared";
 import { isValidSawTarget } from "./saw";
 
 const WINDUP_DURATION = 0.3 * mc.TicksPerSecond;
@@ -123,6 +123,8 @@ export const StabThrustState: SlasherState = {
 
 		const baseDamage = s.stabPowerful ? ATTACK_DAMAGE_POWERFUL : ATTACK_DAMAGE;
 
+		let anyDamaged = false;
+
 		for (const target of targets) {
 			s.stabAlreadyScanned.push(target);
 
@@ -137,9 +139,12 @@ export const StabThrustState: SlasherState = {
 			} catch {}
 
 			if (damaged) {
+				anyDamaged = true;
 				s.dimension.spawnParticle("slasher:saw_burst_emitter", target.getAABB().center);
 			}
 		}
+
+		if (anyDamaged) s.chargeState.registerHit(HitMove.Stab);
 
 		if (s.isUsingItem && s.chargeState.chargedSegments > 0) {
 			const sortOrigin = s.player.location;

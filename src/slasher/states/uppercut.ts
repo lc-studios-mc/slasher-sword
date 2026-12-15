@@ -8,7 +8,7 @@ import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { shootUppercutBeam } from "../beam";
 import { scanForAttackTargets } from "../scan";
-import { StateName } from "../shared";
+import { HitMove, StateName } from "../shared";
 
 const UPPERCUT_DAMAGE = 8;
 const WINDUP_DURATION = 0.2 * mc.TicksPerSecond;
@@ -84,6 +84,8 @@ function performUppercut(s: SlasherSession): void {
 		applyCameraShake(s.player, 0.1, 0.18, "rotational");
 	}
 
+	let anyDamaged = false;
+
 	for (const target of targets) {
 		try {
 			const damaged = target.applyDamage(calculateReducedDamage(target, UPPERCUT_DAMAGE), {
@@ -91,11 +93,17 @@ function performUppercut(s: SlasherSession): void {
 				damagingEntity: s.player,
 			});
 
-			if (damaged) target.applyKnockback({ x: 0, z: 0 }, LAUNCH_STRENGTH);
+			if (damaged) {
+				anyDamaged = true;
+				target.applyKnockback({ x: 0, z: 0 }, LAUNCH_STRENGTH);
+			}
 		} catch {}
 	}
 
+	// Consume first, so the variety bonus survives even if consumeSlot discards partial progress
 	if (s.chargeState.consumeSlot()) shootUppercutBeam(s.player);
+
+	if (anyDamaged) s.chargeState.registerHit(HitMove.Uppercut);
 }
 
 const trailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.1, z: 0.8 }];

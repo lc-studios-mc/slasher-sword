@@ -4,7 +4,7 @@ import { applyCameraShake, getFaceFrontLocation, isCreativeOrSpectator } from "@
 import { clamp, randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
-import { StateName } from "../shared";
+import { HitMove, StateName } from "../shared";
 
 export const SlamReadyState: SlasherState = {
 	name: StateName.SlamReady,
@@ -114,6 +114,8 @@ function performClash(s: SlasherSession) {
 		],
 	});
 
+	let anyDamaged = false;
+
 	for (const target of targets) {
 		if (target === s.player) continue;
 
@@ -153,5 +155,9 @@ function performClash(s: SlasherSession) {
 				target.addEffect("slowness", 40, { amplifier: 1 });
 			}
 		} catch {}
+
+		if (damaged) anyDamaged = true;
 	}
+
+	if (anyDamaged) s.chargeState.registerHit(HitMove.Slam);
 }

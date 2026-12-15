@@ -10,6 +10,15 @@ export const ActionName = {
 	Uppercut: "uppercut",
 } as const;
 
+/** Moves that count toward the charge variety bonus. */
+export type HitMove = (typeof HitMove)[keyof typeof HitMove];
+export const HitMove = {
+	Slash: "slash",
+	Uppercut: "uppercut",
+	Slam: "slam",
+	Stab: "stab",
+} as const;
+
 export type StateName = (typeof StateName)[keyof typeof StateName];
 export const StateName = {
 	Idle: "idle",

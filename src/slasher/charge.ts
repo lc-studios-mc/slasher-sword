@@ -1,4 +1,6 @@
+import type { HitMove } from "./shared";
 import * as mc from "@minecraft/server";
+import { SLASHER_TYPE_ID } from "./shared";
 
 export class ChargeState {
 	static readonly SLOT_COUNT = 6;
@@ -8,11 +10,18 @@ export class ChargeState {
 	private static readonly SEGMENT_REGEN_INTERVAL = 5;
 	private static readonly SEGMENT_REGEN_WAIT = 20;
 	private static readonly SEGMENT_DECAY_INTERVAL = 50;
-	private static readonly KEEP_PARTIAL_ON_CONSUME = false;
+	private static readonly KEEP_PARTIAL_ON_CONSUME = true;
+
+	/** Max ticks since the previous hit for a different move to earn the variety bonus. */
+	private static readonly COMBO_WINDOW = 60;
+	static readonly KILL_REFUND_SEGMENTS = 1;
+	static readonly SAW_KILL_REFUND_SEGMENTS = 2;
 
 	private _chargedSegments = 0;
 	private _segmentRegenTtl = ChargeState.SEGMENT_REGEN_INTERVAL;
 	private _segmentDecayTtl = ChargeState.SEGMENT_DECAY_INTERVAL;
+	private _lastHitMove: HitMove | null = null;
+	private _lastHitTick = 0;
 
 	constructor(public readonly player: mc.Player) {}
 
@@ -33,6 +42,26 @@ export class ChargeState {
 
 		this._chargedSegments++;
 		this._segmentDecayTtl = ChargeState.SEGMENT_DECAY_INTERVAL;
+	}
+
+	gainSegments(count: number) {
+		for (let i = 0; i < count; i++) this.gainSegment();
+	}
+
+	/** Records a landed hit; switching moves within the combo window earns a bonus segment. */
+	registerHit(move: HitMove) {
+		const now = mc.system.currentTick;
+
+		if (
+			this._lastHitMove !== null &&
+			this._lastHitMove !== move &&
+			now - this._lastHitTick <= ChargeState.COMBO_WINDOW
+		) {
+			this.gainSegment();
+		}
+
+		this._lastHitMove = move;
+		this._lastHitTick = now;
 	}
 
 	consumeSegment() {
@@ -119,6 +148,26 @@ mc.world.afterEvents.entityDie.subscribe(
 	},
 	{ entityTypes: ["minecraft:player"] },
 );
+
+// refund charge on kills made with the slasher
+mc.world.afterEvents.entityDie.subscribe((ev) => {
+	const killer = ev.damageSource.damagingEntity;
+	if (!(killer instanceof mc.Player) || !killer.isValid) return;
+	if (ev.deadEntity === killer) return;
+
+	const mainhand = killer
+		.getComponent(mc.EntityComponentTypes.Equippable)
+		?.getEquipment(mc.EquipmentSlot.Mainhand);
+	if (mainhand?.typeId !== SLASHER_TYPE_ID) return;
+
+	const state = statesByPlayer.get(killer);
+	if (!state) return;
+
+	const sawKill = killer.getItemCooldown("slasher_saw_damage") > 0;
+	state.gainSegments(
+		sawKill ? ChargeState.SAW_KILL_REFUND_SEGMENTS : ChargeState.KILL_REFUND_SEGMENTS,
+	);
+});
 
 mc.world.beforeEvents.playerLeave.subscribe((ev) => {
 	statesByPlayer.delete(ev.player);
