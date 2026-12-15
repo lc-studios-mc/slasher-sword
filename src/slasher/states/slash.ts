@@ -38,8 +38,8 @@ export const SlashState: SlasherState = {
 			mc.system.runTimeout(() => spawnSlashTrail(s), 1);
 		}
 
-		s.dimension.playSound("slasher.slasher.slash", getFaceFrontLocation(s.player), {
-			pitch: randomFloat(0.84, 1.03),
+		s.dimension.playSound("slasher.slasher.slash2", getFaceFrontLocation(s.player), {
+			pitch: randomFloat(0.95, 1.05),
 			volume: 1.2,
 		});
 

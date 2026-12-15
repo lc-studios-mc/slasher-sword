@@ -13,6 +13,18 @@
 			]
 		},
 
+		"slasher.slasher.slash2": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/slash2",
+					"volume": 0.5
+				}
+			]
+		},
+
 		"slasher.slasher.slash_hit": {
 			"category": "hostile",
 			"max_distance": 12.0,
@@ -20,11 +32,11 @@
 			"sounds": [
 				{
 					"name": "sounds/mob/player/attack/crit1",
-					"volume": 0.62
+					"volume": 0.4
 				},
 				{
 					"name": "sounds/mob/player/attack/crit2",
-					"volume": 0.62
+					"volume": 0.4
 				}
 			]
 		},
