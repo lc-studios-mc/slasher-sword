@@ -100,7 +100,7 @@ function performClash(s: SlasherSession) {
 
 	const targets = s.dimension.getEntities({
 		location: s.slamLocation,
-		maxDistance: powerful ? Math.min(8, 4 + heightDiff / 4) : 3.4,
+		maxDistance: powerful ? Math.min(10, 4 + heightDiff / 4) : 3.4,
 		excludeTypes: [
 			"minecraft:item",
 			"minecraft:xp_orb",
