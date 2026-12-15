@@ -13,7 +13,7 @@ export function isValidSawTarget(entity: mc.Entity): boolean {
 	return health !== undefined && health.currentValue > 0;
 }
 
-const CHARGE_SEGMENT_CONSUMPTION_INTERVAL = 5;
+const CHARGE_SEGMENT_CONSUMPTION_INTERVAL = 4;
 
 export const SawLoopState: SlasherState = {
 	name: StateName.SawLoop,
