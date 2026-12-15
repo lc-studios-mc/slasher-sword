@@ -9,7 +9,7 @@
 			},
 			"textures": {
 				"slasher": "textures/slasher/slasher2",
-				"fp_arms": "textures/entity/steve"
+				"fp_arms": "textures/slasher/player"
 			},
 			"geometry": {
 				"slasher.fp": "geometry.slasher.slasher.fp",
