@@ -21,8 +21,13 @@
 					"pivot": [0, 0, 0]
 				},
 				{
-					"name": "trail",
+					"name": "z",
 					"parent": "x",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "trail",
+					"parent": "z",
 					"pivot": [0, 0, 0],
 					"cubes": [
 						{

@@ -4,6 +4,7 @@ import type { SlasherState } from "../shared";
 import { calculateReducedDamage } from "@/lib/damage";
 import { applyCameraShake, getFaceFrontLocation } from "@/lib/misc";
 import { randomFloat } from "@/lib/number";
+import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { shootUppercutBeam } from "../beam";
 import { scanForAttackTargets } from "../scan";
@@ -12,7 +13,6 @@ import { StateName } from "../shared";
 const UPPERCUT_DAMAGE = 8;
 const WINDUP_DURATION = 0.2 * mc.TicksPerSecond;
 const UPPERCUT_DURATION = 0.4 * mc.TicksPerSecond;
-const UPPERCUT_ATTACK_TICK = 1;
 const LAUNCH_STRENGTH = 0.5;
 
 const scanConfig: AttackScanConfig = {
@@ -57,10 +57,14 @@ export const UppercutState: SlasherState = {
 		});
 
 		applyCameraShake(s.player, 0.08, 0.15, "rotational");
+
+		spawnTrail(s);
 	},
 
 	onTick({ s }) {
-		if (s.fsm.currentTick === UPPERCUT_ATTACK_TICK) performUppercut(s);
+		if (s.fsm.currentTick === 0) {
+			performUppercut(s);
+		}
 
 		if (s.fsm.currentTick >= UPPERCUT_DURATION) return StateName.Idle;
 	},
@@ -92,4 +96,25 @@ function performUppercut(s: SlasherSession): void {
 	}
 
 	if (s.chargeState.consumeSlot()) shootUppercutBeam(s.player);
+}
+
+const trailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.1, z: 0.8 }];
+
+const trailOffsetResolved: mc.Vector3[] = [];
+
+export function spawnTrail(s: SlasherSession) {
+	const rot = s.player.getRotation();
+
+	vec3.resolveLocalOffsets(
+		trailOffsetResolved,
+		s.player.getHeadLocation(),
+		rot,
+		trailOffsetLocal,
+	);
+
+	const trail = s.dimension.spawnEntity("slasher:slash_trail", trailOffsetResolved[0]!);
+	trail.setProperty("slasher:rot_x", rot.x);
+	trail.setProperty("slasher:rot_y", rot.y);
+	trail.setProperty("slasher:rot_z", -70);
+	mc.system.run(() => trail.setProperty("slasher:visible", true));
 }

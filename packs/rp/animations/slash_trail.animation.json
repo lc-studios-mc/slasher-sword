@@ -9,6 +9,9 @@
 				},
 				"x": {
 					"rotation": ["v.rot_x", 0, 0]
+				},
+				"z": {
+					"rotation": [0, 0, "v.rot_z"]
 				}
 			}
 		},

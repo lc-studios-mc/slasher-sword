@@ -28,6 +28,7 @@
 					"v.flip = q.property('slasher:flip');",
 					"v.rot_x = q.property('slasher:rot_x');",
 					"v.rot_y = q.property('slasher:rot_y');",
+					"v.rot_z = q.property('slasher:rot_z');",
 					"v.uv_anim_time = !q.property('slasher:visible') ? 0 : q.delta_time + v.uv_anim_time;"
 				],
 				"should_update_effects_offscreen": "1.0"
