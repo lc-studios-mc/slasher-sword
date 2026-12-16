@@ -14,17 +14,25 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 ![Slash](docs/slash.gif)
 
+- Input: attack
+
 #### Uppercut
 
 ![Uppercut](docs/uppercut.gif)
+
+- Input: attack while sneaking
 
 #### Slam
 
 ![Slam](docs/slam.gif)
 
+- Input: attack while airborne and looking down
+
 #### Stab
 
 ![Stab](docs/stab.gif)
+
+- Input: use item
 
 ## Contributing
 
