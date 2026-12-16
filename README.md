@@ -20,7 +20,7 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 ![Stab](docs/stab.gif)
 
-- Input: use item
+- Input: use item (keep using to saw)
 
 #### Slam
 
