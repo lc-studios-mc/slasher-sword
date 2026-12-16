@@ -14,6 +14,10 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 ![Slash](docs/slash.gif)
 
+#### Uppercut
+
+![Uppercut](docs/uppercut.gif)
+
 #### Slam
 
 ![Slam](docs/slam.gif)
@@ -21,10 +25,6 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 #### Stab
 
 ![Stab](docs/stab.gif)
-
-#### Uppercut
-
-![Uppercut](docs/uppercut.gif)
 
 ## Contributing
 
