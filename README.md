@@ -8,19 +8,21 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 ## Description
 
-### Slash
+### Attacks
+
+#### Slash
 
 ![Slash](docs/slash.gif)
 
-### Slam
+#### Slam
 
 ![Slam](docs/slam.gif)
 
-### Stab
+#### Stab
 
 ![Stab](docs/stab.gif)
 
-### Uppercut
+#### Uppercut
 
 ![Uppercut](docs/uppercut.gif)
 
