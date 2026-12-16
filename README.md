@@ -6,6 +6,24 @@ Adds a chainsaw-sword called **Slasher** to Minecraft: Bedrock Edition
 
 View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher-sword)
 
+## Description
+
+### Slash
+
+![Slash](docs/slash.gif)
+
+### Slam
+
+![Slam](docs/slam.gif)
+
+### Stab
+
+![Stab](docs/stab.gif)
+
+### Uppercut
+
+![Uppercut](docs/uppercut.gif)
+
 ## Contributing
 
 Any contribution is welcome!
