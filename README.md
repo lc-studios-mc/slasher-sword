@@ -22,27 +22,28 @@ You can earn charges in several ways during combat. Find them!
 
 ![Slash](docs/slash.gif)
 
-- Input: attack
+**Input:** Attack
 
 #### Uppercut
 
 ![Uppercut](docs/uppercut.gif)
 
-- Input: attack while sneaking
+**Input:** Attack while sneaking
 
 #### Slam
 
 ![Slam](docs/slam.gif)
 
-- Input: attack while airborne and looking down
+**Input:** Attack while airborne and looking down
 
 #### Stab
 
 ![Stab](docs/stab.gif)
 
-- Input: use
-- Stab while airborne and moving forward to dash.
-- Keep using to saw into the target.
+**Input:** Use
+
+- **Dash:** Stab while airborne and moving forward.
+- **Saw:** Hold use to saw into the target.
 
 ## Contributing
 
