@@ -8,6 +8,14 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 ## Description
 
+### Charge
+
+<img height="60" alt="charge" src="./docs/charge.png" />
+
+**Charge** is a resource unique to the Slasher, and it fuels your strong attacks.
+
+You can earn charges in several ways during combat. Find them!
+
 ### Attacks
 
 #### Slash
