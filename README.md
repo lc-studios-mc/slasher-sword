@@ -16,11 +16,11 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 - Input: attack
 
-#### Uppercut
+#### Stab
 
-![Uppercut](docs/uppercut.gif)
+![Stab](docs/stab.gif)
 
-- Input: attack while sneaking
+- Input: use item
 
 #### Slam
 
@@ -28,11 +28,11 @@ View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher
 
 - Input: attack while airborne and looking down
 
-#### Stab
+#### Uppercut
 
-![Stab](docs/stab.gif)
+![Uppercut](docs/uppercut.gif)
 
-- Input: use item
+- Input: attack while sneaking
 
 ## Contributing
 
