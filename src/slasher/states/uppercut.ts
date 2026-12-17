@@ -7,6 +7,7 @@ import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { shootUppercutBeam } from "../beam";
+import { addPendingDamage, DAMAGE_PER_HIT } from "../durability";
 import { scanForAttackTargets } from "../scan";
 import { HitMove, StateName } from "../shared";
 
@@ -84,7 +85,7 @@ function performUppercut(s: SlasherSession): void {
 		applyCameraShake(s.player, 0.1, 0.18, "rotational");
 	}
 
-	let anyDamaged = false;
+	let damagedCount = 0;
 
 	for (const target of targets) {
 		try {
@@ -94,7 +95,7 @@ function performUppercut(s: SlasherSession): void {
 			});
 
 			if (damaged) {
-				anyDamaged = true;
+				damagedCount++;
 				target.applyKnockback({ x: 0, z: 0 }, LAUNCH_STRENGTH);
 			}
 		} catch {}
@@ -103,7 +104,9 @@ function performUppercut(s: SlasherSession): void {
 	// Consume first, so the variety bonus survives even if consumeSlot discards partial progress
 	if (s.chargeState.consumeSlot()) shootUppercutBeam(s.player);
 
-	if (anyDamaged) s.chargeState.registerHit(HitMove.Uppercut);
+	addPendingDamage(s.player, damagedCount * DAMAGE_PER_HIT);
+
+	if (damagedCount > 0) s.chargeState.registerHit(HitMove.Uppercut);
 }
 
 const trailOffsetLocal: mc.Vector3[] = [{ x: 0, y: -0.1, z: 0.8 }];

@@ -5,6 +5,7 @@ import { ItemSession, registerItemSession } from "@/lib/item_session";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { getOrCreateChargeState } from "./charge";
+import { FLUSH_IDLE_TICKS, flushPendingDamage, isBroken } from "./durability";
 import { ActionName, SLASHER_TYPE_ID, StateName } from "./shared";
 import { IdleState } from "./states/idle";
 import { SawFinishState, SawLoopState } from "./states/saw";
@@ -16,6 +17,8 @@ import { UppercutState, UppercutWindupState } from "./states/uppercut";
 /** Pitch in degrees (positive is down) from which an airborne attack becomes a slam. */
 const SLAM_MIN_PITCH = 55;
 const SLAM_BUFFER_TICKS = 8;
+/** Min ticks between "broken" feedback sounds. */
+const BROKEN_FEEDBACK_COOLDOWN = 10;
 
 registerItemSession(SLASHER_TYPE_ID, (ctx) => new SlasherSession(ctx));
 
@@ -52,6 +55,7 @@ export class SlasherSession extends ItemSession {
 	sawAttackerRotation: mc.Vector2 = vec3.ZERO;
 	sawLoopSound: mc.SoundInstance | null = null;
 	isUsingItem = false;
+	private lastBrokenFeedbackTick = -999;
 
 	override start() {
 		this.fsm.start({ s: this });
@@ -64,11 +68,45 @@ export class SlasherSession extends ItemSession {
 
 		this.fsm.tick({ s: this });
 
-		this.chargeState.updateDisplay();
+		if (
+			this.fsm.currentState === IdleState &&
+			!this.isUsingItem &&
+			this.fsm.currentTick >= FLUSH_IDLE_TICKS
+		) {
+			flushPendingDamage(this.player, this.slotIndex);
+		}
+
+		if (this.isBroken()) {
+			this.player.onScreenDisplay.setActionBar({ translate: "slasher.slasher.broken" });
+		} else {
+			this.chargeState.updateDisplay();
+		}
+	}
+
+	override kill() {
+		// Best effort; whatever doesn't land stays on the player for the next slasher
+		flushPendingDamage(this.player, this.slotIndex);
+	}
+
+	isBroken(): boolean {
+		return isBroken(this.player, this.slotIndex);
+	}
+
+	private playBrokenFeedback() {
+		const now = mc.system.currentTick;
+		if (now - this.lastBrokenFeedbackTick < BROKEN_FEEDBACK_COOLDOWN) return;
+		this.lastBrokenFeedbackTick = now;
+
+		this.player.playSound("random.break");
 	}
 
 	override onSwing(ev: mc.PlayerSwingStartAfterEvent) {
 		if (ev.swingSource !== mc.EntitySwingSource.Attack) return;
+
+		if (this.isBroken()) {
+			this.playBrokenFeedback();
+			return;
+		}
 
 		if (!ev.player.isOnGround && ev.player.getRotation().x >= SLAM_MIN_PITCH) {
 			if (this.fsm.currentState === IdleState) {
@@ -98,6 +136,11 @@ export class SlasherSession extends ItemSession {
 	override onStartUse(_ev: mc.ItemStartUseAfterEvent) {
 		this.isUsingItem = true;
 
+		if (this.isBroken()) {
+			this.playBrokenFeedback();
+			return;
+		}
+
 		if (this.fsm.currentState === IdleState) {
 			this.fsm.changeState(StateName.StabWindup, { s: this });
 		} else {
@@ -119,6 +162,12 @@ export class SlasherSession extends ItemSession {
 	}
 
 	processInputBuffer() {
+		if (this.isBroken()) {
+			// buffered actions expire on their own; stabPending lasts while use is held
+			this.stabPending = false;
+			return;
+		}
+
 		// A buffered slam is dropped if the player has landed in the meantime
 		if (this.inputBuffer.consume(ActionName.Slam) && !this.player.isOnGround) {
 			this.fsm.changeState(StateName.SlamReady, { s: this });

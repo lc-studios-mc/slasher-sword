@@ -3,6 +3,7 @@ import { applyCameraShake, getFaceFrontLocation, getLookAtRotation } from "@/lib
 import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
+import { addPendingDamage, SAW_DAMAGE_PER_TICK } from "../durability";
 import { StateName } from "../shared";
 
 export function isValidSawTarget(entity: mc.Entity): boolean {
@@ -50,6 +51,7 @@ export const SawLoopState: SlasherState = {
 
 	onTick({ s }) {
 		if (s.fsm.currentTick > 0 && !s.isUsingItem) return StateName.SawFinish;
+		if (s.isBroken()) return StateName.SawFinish;
 
 		if (s.fsm.currentTick % CHARGE_SEGMENT_CONSUMPTION_INTERVAL === 0) {
 			s.chargeState.consumeSegment();
@@ -98,6 +100,8 @@ export const SawLoopState: SlasherState = {
 				damagingEntity: s.player,
 			});
 		} catch {}
+
+		if (damaged) addPendingDamage(s.player, SAW_DAMAGE_PER_TICK);
 
 		if (!damaged || !isValidSawTarget(target)) return StateName.SawFinish;
 	},

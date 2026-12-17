@@ -2,6 +2,7 @@ import { calculateReducedDamage } from "@/lib/damage";
 import { getFaceFrontLocation, isCreativeOrSpectator } from "@/lib/misc";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
+import { addPendingDamage, DAMAGE_PER_HIT } from "./durability";
 
 const BEAM_TYPE_ID = "slasher:uppercut_beam";
 const BEAM_DAMAGE = 10;
@@ -147,6 +148,7 @@ mc.world.afterEvents.projectileHitEntity.subscribe((ev) => {
 	if (!damaged) return;
 
 	info.hitEntityIds.add(target.id);
+	addPendingDamage(info.shooter, DAMAGE_PER_HIT);
 	info.shooter.playSound("slasher.slasher.hitmarker");
 	ev.dimension.spawnParticle("slasher:uppercut_beam_burst", ev.location);
 });

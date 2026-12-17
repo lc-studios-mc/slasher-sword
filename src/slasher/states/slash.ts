@@ -6,6 +6,7 @@ import { applyCameraShake, getFaceFrontLocation } from "@/lib/misc";
 import { randomFloat } from "@/lib/number";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
+import { addPendingDamage, DAMAGE_PER_HIT } from "../durability";
 import { scanForAttackTargets } from "../scan";
 import { HitMove, StateName } from "../shared";
 
@@ -95,6 +96,8 @@ function attackTargets(s: SlasherSession, targets: mc.Entity[]): void {
 
 		if (damaged) damagedCount++;
 	}
+
+	addPendingDamage(s.player, damagedCount * DAMAGE_PER_HIT);
 
 	if (damagedCount >= 1) s.chargeState.gainSegment();
 	if (damagedCount >= 2) s.chargeState.gainSegment();
