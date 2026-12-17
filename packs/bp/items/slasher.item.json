@@ -24,6 +24,14 @@
 				},
 				"max_durability": 900
 			},
+			"minecraft:repairable": {
+				"repair_items": [
+					{
+						"items": ["minecraft:iron_ingot"],
+						"repair_amount": 300
+					}
+				]
+			},
 			"minecraft:damage": 6,
 			"minecraft:piercing_weapon": {
 				"reach": {
