@@ -6,44 +6,6 @@ Adds a chainsaw-sword called **Slasher** to Minecraft: Bedrock Edition
 
 View on [CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/slasher-sword)
 
-## Description
-
-### Charge
-
-<img height="60" alt="charge" src="./docs/charge.png" />
-
-**Charge** is a resource unique to the Slasher. Strong moves consume charges.
-
-You can earn charges in several ways during combat.
-
-### Attacks
-
-#### Slash
-
-![Slash](docs/slash.gif)
-
-- **Input:** Attack
-
-#### Uppercut
-
-![Uppercut](docs/uppercut.gif)
-
-- **Input:** Attack while sneaking
-
-#### Slam
-
-![Slam](docs/slam.gif)
-
-- **Input:** Attack while airborne and looking down
-
-#### Stab
-
-![Stab](docs/stab.gif)
-
-- **Input:** Use
-- **Dash:** Stab while airborne and moving forward.
-- **Saw:** Hold use to saw into the target.
-
 ## Contributing
 
 Any contribution is welcome!
