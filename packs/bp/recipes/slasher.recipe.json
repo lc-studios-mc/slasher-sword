@@ -1,0 +1,26 @@
+{
+	"format_version": "1.17.41",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "slasher:slasher"
+		},
+		"tags": ["crafting_table"],
+		"pattern": [
+			//
+			" II",
+			"ICI",
+			"SI "
+		],
+		"key": {
+			"S": "minecraft:breeze_rod",
+			"C": "slasher:slasher_core",
+			"I": "minecraft:iron_ingot"
+		},
+		"unlock": [
+			{ "item": "slasher:slasher" },
+			{ "item": "slasher:slasher_core" },
+			{ "item": "minecraft:heavy_core" }
+		],
+		"result": "slasher:slasher"
+	}
+}
