@@ -8,13 +8,13 @@
 		"pattern": [
 			//
 			" R ",
-			"IHI",
-			" C "
+			"CHC",
+			" N "
 		],
 		"key": {
 			"H": "minecraft:heavy_core",
 			"R": "minecraft:redstone_block",
-			"I": "minecraft:iron_ingot",
+			"N": "minecraft:netherite_ingot",
 			"C": "minecraft:copper_ingot"
 		},
 		"unlock": [
