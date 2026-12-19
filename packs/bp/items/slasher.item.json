@@ -45,9 +45,9 @@
 				"hitbox_margin": 0.0
 			},
 			"minecraft:swing_sounds": {
-				"attack_miss": "note",
-				"attack_hit": "note",
-				"attack_critical_hit": "note"
+				"attack_miss": "ambient.in.raid",
+				"attack_hit": "ambient.in.raid",
+				"attack_critical_hit": "ambient.in.raid"
 			},
 			"minecraft:use_modifiers": {
 				"movement_modifier": 1.0,
