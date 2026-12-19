@@ -1,6 +1,7 @@
 node_modules/
 
 packs/bp/scripts
+dist/
 *.mcaddon
 *.mcpack
 
