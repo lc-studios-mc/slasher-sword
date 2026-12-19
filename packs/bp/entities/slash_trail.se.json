@@ -1,0 +1,76 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "slasher:slash_trail",
+			"runtime_identifier": "minecraft:snowball",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"properties": {
+				"slasher:visible": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"slasher:flip": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"slasher:rot_x": {
+					"type": "float",
+					"range": [-180.0, 180.0],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"slasher:rot_y": {
+					"type": "float",
+					"range": [-180.0, 180.0],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"slasher:rot_z": {
+					"type": "float",
+					"range": [-180.0, 180.0],
+					"default": 0.0,
+					"client_sync": true
+				}
+			}
+		},
+
+		"component_groups": {
+			"despawn": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+
+		"components": {
+			"minecraft:timer": {
+				"looping": true,
+				"time": 1,
+				"time_down_event": {
+					"event": "despawn"
+				}
+			},
+			"minecraft:physics": {
+				"has_collision": false,
+				"has_gravity": false
+			},
+			"minecraft:collision_box": {
+				"height": 0.1,
+				"width": 0.1
+			},
+			"minecraft:transient": {},
+			"minecraft:dimension_bound": {}
+		},
+
+		"events": {
+			"despawn": {
+				"add": {
+					"component_groups": ["despawn"]
+				}
+			}
+		}
+	}
+}

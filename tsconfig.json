@@ -1,23 +1,20 @@
 {
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "rootDir": "src/bp/scripts/",
-    "target": "es2023",
-    "lib": ["es2023"],
-    "types": ["@minecraft/server"],
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "forceConsistentCasingInFileNames": true,
-
-    "noEmit": true,
-
-    "strict": true,
-    "strictNullChecks": false,
-    "noImplicitAny": false,
-    "useUnknownInCatchVariables": false,
-
-    "skipLibCheck": true
-  },
-  "include": ["src/bp/scripts/**/*"]
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"moduleDetection": "force",
+		"lib": ["es2024"],
+		"types": [],
+		"verbatimModuleSyntax": true,
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+		"noEmit": true,
+		"noImplicitOverride": true,
+		"noUncheckedIndexedAccess": true,
+		"noUncheckedSideEffectImports": true,
+		"skipLibCheck": true
+	},
+	"include": ["src/**/*"]
 }

@@ -1,0 +1,30 @@
+{
+	"format_version": "1.17.41",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "slasher:slasher_core"
+		},
+		"tags": ["crafting_table"],
+		"pattern": [
+			//
+			" R ",
+			"CHC",
+			" N "
+		],
+		"key": {
+			"H": "minecraft:heavy_core",
+			"R": "minecraft:redstone_block",
+			"N": "minecraft:netherite_ingot",
+			"C": "minecraft:copper_ingot"
+		},
+		"unlock": [
+			{
+				"item": "slasher:slasher"
+			},
+			{
+				"item": "minecraft:heavy_core"
+			}
+		],
+		"result": "slasher:slasher_core"
+	}
+}

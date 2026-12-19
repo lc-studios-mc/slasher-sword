@@ -1,0 +1,58 @@
+{
+	"format_version": "1.26.60",
+	"minecraft:item": {
+		"description": {
+			"identifier": "slasher:slasher",
+			"menu_category": {
+				"category": "equipment"
+			}
+		},
+		"components": {
+			"slasher:slasher": {},
+			"minecraft:icon": "slasher:slasher",
+			"minecraft:display_name": {
+				"value": "item.slasher:slasher"
+			},
+			"minecraft:rarity": "epic",
+			"minecraft:allow_off_hand": false,
+			"minecraft:can_destroy_in_creative": false,
+			"minecraft:max_stack_size": 1,
+			"minecraft:durability": {
+				"damage_chance": {
+					"min": 0,
+					"max": 0
+				},
+				"max_durability": 900
+			},
+			"minecraft:repairable": {
+				"repair_items": [
+					{
+						"items": ["minecraft:iron_ingot"],
+						"repair_amount": 300
+					}
+				]
+			},
+			"minecraft:damage": 6,
+			"minecraft:piercing_weapon": {
+				"reach": {
+					"min": 0.0,
+					"max": 0.0
+				},
+				"creative_reach": {
+					"min": 0.0,
+					"max": 0.0
+				},
+				"hitbox_margin": 0.0
+			},
+			"minecraft:swing_sounds": {
+				"attack_miss": "ambient.in.raid",
+				"attack_hit": "ambient.in.raid",
+				"attack_critical_hit": "ambient.in.raid"
+			},
+			"minecraft:use_modifiers": {
+				"movement_modifier": 1.0,
+				"use_duration": 3600.0
+			}
+		}
+	}
+}

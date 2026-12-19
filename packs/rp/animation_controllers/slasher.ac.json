@@ -1,0 +1,131 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+		"controller.animation.slasher.slasher.fp": {
+			"initial_state": "pick",
+			"states": {
+				"pick": {
+					"animations": ["fp.pick"],
+					"transitions": [
+						{ "idle": "q.all_animations_finished" },
+						{ "slash.1": "v.cd_slash_1" },
+						{ "slash.2": "v.cd_slash_2" },
+						{ "slam.ready": "v.cd_slam_ready" },
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					]
+				},
+
+				"idle": {
+					"animations": ["fp.idle"],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "slash.1": "v.cd_slash_1" },
+						{ "slash.2": "v.cd_slash_2" },
+						{ "slam.ready": "v.cd_slam_ready" },
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					]
+				},
+
+				"slash.1": {
+					"animations": ["fp.slash.1"],
+					"on_entry": ["v.slash_anim_update = true;", "v.slash_anim_time = 0;"],
+					"on_exit": ["v.slash_anim_update = false;"],
+					"transitions": [
+						{ "pick": "v.cd_reset || q.state_time >= 0.35" },
+						{ "slash.2": "v.cd_slash_2" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					]
+				},
+
+				"slash.2": {
+					"animations": ["fp.slash.2"],
+					"on_entry": ["v.slash_anim_update = true;", "v.slash_anim_time = 0;"],
+					"on_exit": ["v.slash_anim_update = false;"],
+					"transitions": [
+						{ "pick": "v.cd_reset || q.state_time >= 0.35" },
+						{ "slash.1": "v.cd_slash_1" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					]
+				},
+
+				"uppercut.windup": {
+					"animations": ["fp.uppercut.windup"],
+					"transitions": [{ "pick": "v.cd_reset" }, { "uppercut": "v.cd_uppercut" }],
+					"blend_transition": 0.03
+				},
+
+				"uppercut": {
+					"animations": ["fp.uppercut"],
+					"transitions": [
+						{ "pick": "v.cd_reset || q.state_time >= 0.42" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" },
+						{ "slash.1": "v.cd_slash_1" },
+						{ "slash.2": "v.cd_slash_2" },
+						{ "slam.ready": "v.cd_slam_ready" },
+						{ "stab.windup": "v.cd_stab_windup" }
+					],
+					"blend_transition": 0.04
+				},
+
+				"slam.ready": {
+					"animations": ["fp.slam.ready"],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "slam.clash": "v.cd_slam_clash" },
+						{ "stab.windup": "v.cd_stab_windup" }
+					],
+					"blend_transition": 0.04
+				},
+
+				"slam.clash": {
+					"animations": ["fp.slam.clash"],
+					"transitions": [
+						{ "pick": "v.cd_reset || q.all_animations_finished" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					],
+					"blend_transition": 0.15
+				},
+
+				"stab.windup": {
+					"animations": ["fp.stab.windup"],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "stab.thrust": "v.cd_stab_thrust" }
+					],
+					"blend_transition": 0.03
+				},
+
+				"stab.thrust": {
+					"animations": ["fp.stab.thrust"],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "idle": "q.state_time >= 0.42" },
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "saw.loop": "v.cd_saw_start" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					],
+					"blend_transition": 0.13
+				},
+
+				"saw.loop": {
+					"animations": ["fp.saw.loop"],
+					"transitions": [{ "pick": "v.cd_reset" }, { "saw.finish": "v.cd_saw_finish" }],
+					"blend_transition": 0.1
+				},
+
+				"saw.finish": {
+					"animations": ["fp.saw.finish"],
+					"transitions": [
+						{ "pick": "v.cd_reset" },
+						{ "idle": "q.all_animations_finished" },
+						{ "stab.windup": "v.cd_stab_windup" },
+						{ "uppercut.windup": "v.cd_uppercut_windup" }
+					],
+					"blend_transition": 0.14
+				}
+			}
+		}
+	}
+}

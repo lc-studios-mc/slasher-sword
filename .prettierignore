@@ -1,3 +1,6 @@
-**/*-lock.json
-**/*.animation.json
-**/*.geo.json
+package-lock.json
+
+LICENSE
+
+*.geo.json
+*.animation.json

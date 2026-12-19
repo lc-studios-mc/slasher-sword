@@ -1,0 +1,136 @@
+{
+	"format_version": "1.20.20",
+	"sound_definitions": {
+		"slasher.slasher.slash": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/slash",
+					"volume": 0.48
+				}
+			]
+		},
+
+		"slasher.slasher.slash2": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/slash2",
+					"volume": 0.5
+				}
+			]
+		},
+
+		"slasher.slasher.slash_hit": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/mob/player/attack/crit1",
+					"volume": 0.4
+				},
+				{
+					"name": "sounds/mob/player/attack/crit2",
+					"volume": 0.4
+				}
+			]
+		},
+
+		"slasher.slasher.beam.woosh": {
+			"category": "hostile",
+			"max_distance": null,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/beam_woosh",
+					"volume": 1.0
+				}
+			]
+		},
+
+		"slasher.slasher.hitmarker": {
+			"category": "music",
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/hitmarker",
+					"volume": 0.7
+				}
+			]
+		},
+
+		"slasher.slasher.slam.clash.strong": {
+			"category": "hostile",
+			"max_distance": 18.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/slam_clash_strong",
+					"volume": 0.86
+				}
+			]
+		},
+
+		"slasher.slasher.stab.windup": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/stab_windup",
+					"volume": 0.58
+				}
+			]
+		},
+
+		"slasher.slasher.thud": {
+			"category": "hostile",
+			"max_distance": 14.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/thud",
+					"volume": 0.83
+				}
+			]
+		},
+
+		"slasher.slasher.saw.loop": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/saw_loop",
+					"volume": 0.86
+				}
+			]
+		},
+
+		"slasher.slasher.saw.finish": {
+			"category": "hostile",
+			"max_distance": 12.0,
+			"min_distance": null,
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/saw_finish",
+					"volume": 0.86
+				}
+			]
+		},
+
+		"slasher.slasher.dash": {
+			"category": "music",
+			"sounds": [
+				{
+					"name": "sounds/slasher/slasher/dash",
+					"volume": 0.66
+				}
+			]
+		}
+	}
+}

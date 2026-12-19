@@ -1,21 +1,30 @@
 {
-  "name": "slasher-sword-addon",
-  "private": true,
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node tasks/dev.js",
-    "clean": "node tasks/clean.js",
-    "fmt": "prettier --write ."
-  },
-  "type": "module",
-  "dependencies": {
-    "@minecraft/server": "1.18.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.0",
-    "jsonc-parser": "^3.3.1",
-    "prettier": "^3.5.3",
-    "sync-directory": "^6.0.5",
-    "typescript": "^5.8.3"
-  }
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node scripts/build.ts",
+		"watch": "node scripts/build.ts watch",
+		"link": "node --env-file=.env scripts/link.ts",
+		"unlink": "node --env-file=.env scripts/link.ts remove",
+		"archive": "node scripts/archive.ts",
+		"format": "prettier --write .",
+		"typecheck": "tsc && tsc -p scripts/tsconfig.json",
+		"clean": "rimraf packs/bp/scripts"
+	},
+	"dependencies": {
+		"@minecraft/server": "2.11.0"
+	},
+	"devDependencies": {
+		"@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+		"@types/archiver": "^8.0.0",
+		"@types/node": "^24.19.2",
+		"archiver": "^8.0.0",
+		"esbuild": "^0.28.2",
+		"prettier": "3.10.1",
+		"rimraf": "^6.1.4",
+		"typescript": "7.0.2"
+	},
+	"allowScripts": {
+		"esbuild@0.28.2": true
+	}
 }

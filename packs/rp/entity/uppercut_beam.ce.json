@@ -1,0 +1,35 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "slasher:uppercut_beam",
+			"materials": {
+				"default": "entity_emissive_alpha"
+			},
+			"textures": {
+				"default": "textures/slasher/uppercut_beam"
+			},
+			"geometry": {
+				"default": "geometry.slasher.uppercut_beam"
+			},
+			"animations": {
+				"rotation": "animation.slasher.uppercut_beam.rotation",
+				"spin": "animation.slasher.uppercut_beam.spin",
+				"trail": "animation.slasher.uppercut_beam.trail"
+			},
+			"scripts": {
+				"animate": ["rotation", { "spin": "v.visible" }, { "trail": "v.visible" }],
+				"pre_animation": [
+					"v.visible = q.property('slasher:visible');",
+					"v.rot_x = q.property('slasher:rot_x');",
+					"v.rot_y = q.property('slasher:rot_y');",
+					"v.rot_z = q.property('slasher:rot_z');"
+				]
+			},
+			"particle_effects": {
+				"trail": "slasher:uppercut_beam_trail"
+			},
+			"render_controllers": ["controller.render.slasher.uppercut_beam"]
+		}
+	}
+}

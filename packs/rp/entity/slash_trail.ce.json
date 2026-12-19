@@ -1,0 +1,39 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "slasher:slash_trail",
+			"materials": {
+				"default": "breeze_wind"
+			},
+			"textures": {
+				"default": "textures/slasher/slash_trail"
+			},
+			"geometry": {
+				"default": "geometry.slasher.slash_trail"
+			},
+			"animations": {
+				"rotation": "animation.slasher.slash_trail.rotation",
+				"flip": "animation.slasher.slash_trail.flip"
+			},
+			"scripts": {
+				"animate": ["rotation", { "flip": "v.flip" }],
+				"initialize": [
+					"v.frame_count = 5;",
+					"v.frames_per_second = 40;",
+					"v.uv_anim_time = 0;"
+				],
+				"pre_animation": [
+					"v.visible = q.property('slasher:visible');",
+					"v.flip = q.property('slasher:flip');",
+					"v.rot_x = q.property('slasher:rot_x');",
+					"v.rot_y = q.property('slasher:rot_y');",
+					"v.rot_z = q.property('slasher:rot_z');",
+					"v.uv_anim_time = !q.property('slasher:visible') ? 0 : q.delta_time + v.uv_anim_time;"
+				],
+				"should_update_effects_offscreen": "1.0"
+			},
+			"render_controllers": ["controller.render.slasher.slash_trail"]
+		}
+	}
+}

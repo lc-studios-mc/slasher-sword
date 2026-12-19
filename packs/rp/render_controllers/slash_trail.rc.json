@@ -1,0 +1,20 @@
+{
+	"format_version": "1.8.0",
+	"render_controllers": {
+		"controller.render.slasher.slash_trail": {
+			"geometry": "Geometry.default",
+			"materials": [{ "*": "Material.default" }],
+			"textures": ["Texture.default"],
+			"uv_anim": {
+				"offset": [
+					0.0,
+					"math.min(v.frame_count - 1, math.floor(v.uv_anim_time * v.frames_per_second)) / v.frame_count"
+				],
+				"scale": [1.0, "1.0 / v.frame_count"]
+			},
+			"part_visibility": [
+				{ "*": "v.visible && v.uv_anim_time * v.frames_per_second < v.frame_count" }
+			]
+		}
+	}
+}

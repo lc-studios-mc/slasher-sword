@@ -1,0 +1,100 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "slasher:uppercut_beam",
+			"runtime_identifier": "minecraft:snowball",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false,
+			"scripts": {
+				"animate": [{ "woosh_sound": "q.property('slasher:visible')" }]
+			},
+			"animations": {
+				"woosh_sound": "animation.slasher.uppercut_beam.woosh_sound"
+			},
+			"properties": {
+				"slasher:visible": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"slasher:rot_x": {
+					"type": "float",
+					"range": [-180.0, 180.0],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"slasher:rot_y": {
+					"type": "float",
+					"range": [-180.0, 180.0],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"slasher:rot_z": {
+					"type": "float",
+					"range": [-180.0, 180.0],
+					"default": 0.0,
+					"client_sync": true
+				}
+			}
+		},
+
+		"component_groups": {
+			"despawn": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+
+		"components": {
+			"minecraft:type_family": {
+				"family": ["projectile", "slasher_beam"]
+			},
+			"minecraft:projectile": {
+				"on_hit": {
+					"stick_in_ground": {
+						"shake_time": 0.1
+					}
+				},
+				"power": 1.0,
+				"gravity": 0.0,
+				"inertia": 1.0,
+				"liquid_inertia": 1.0,
+				"uncertainty_base": 0.0,
+				"uncertainty_multiplier": 0.0,
+				"anchor": 1,
+				"offset": [0, -0.1, 0],
+				"reflect_on_hurt": false,
+				"catch_fire": false
+			},
+			"minecraft:timer": {
+				"looping": false,
+				"time": 3,
+				"time_down_event": {
+					"event": "despawn"
+				}
+			},
+			"minecraft:pushable": {
+				"is_pushable": false,
+				"is_pushable_by_piston": false
+			},
+			"minecraft:collision_box": {
+				"width": 0.3,
+				"height": 0.3
+			},
+			"minecraft:physics": {},
+			"minecraft:body_rotation_blocked": {},
+			"minecraft:fire_immune": {},
+			"minecraft:dimension_bound": {},
+			"minecraft:transient": {}
+		},
+
+		"events": {
+			"despawn": {
+				"add": {
+					"component_groups": ["despawn"]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.slasher.slash_trail.rotation": {
+			"loop": true,
+			"bones": {
+				"y": {
+					"rotation": [0, "v.rot_y", 0]
+				},
+				"x": {
+					"rotation": ["v.rot_x", 0, 0]
+				},
+				"z": {
+					"rotation": [0, 0, "v.rot_z"]
+				}
+			}
+		},
+		"animation.slasher.slash_trail.flip": {
+			"loop": true,
+			"bones": {
+				"trail": {
+					"scale": [-1, 1, 1]
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"resource_pack_name": "slasher",
+	"texture_name": "atlas.items",
+	"texture_data": {
+		"slasher:slasher": {
+			"textures": "textures/slasher/slasher2_icon"
+		},
+		"slasher:slasher_core": {
+			"textures": "textures/slasher/slasher_core"
+		}
+	}
+}
