@@ -22,7 +22,7 @@
 					"min": 0,
 					"max": 0
 				},
-				"max_durability": 900
+				"max_durability": 1100
 			},
 			"minecraft:enchantable": {
 				"slot": "shield",
