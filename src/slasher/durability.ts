@@ -22,7 +22,26 @@ export function getPendingDamage(player: mc.Player): number {
 export function addPendingDamage(player: mc.Player, amount: number): void {
 	if (amount <= 0 || !player.isValid) return;
 	if (player.getGameMode() === mc.GameMode.Creative) return;
-	player.setDynamicProperty(PENDING_PROP, getPendingDamage(player) + amount);
+
+	// Unbreaking: each point of damage has a 1 / (level + 1) chance to apply
+	const item = readSlotDurability(player, player.selectedSlotIndex)?.item;
+	const unbreaking = item ? getEnchantmentLevel(item, "unbreaking") : 0;
+	let damage = 0;
+	for (let i = 0; i < amount; i++) {
+		if (Math.random() * (unbreaking + 1) < 1) damage++;
+	}
+	if (damage <= 0) return;
+
+	player.setDynamicProperty(PENDING_PROP, getPendingDamage(player) + damage);
+}
+
+export function clearPendingDamage(player: mc.Player): void {
+	player.setDynamicProperty(PENDING_PROP, undefined);
+}
+
+export function getEnchantmentLevel(item: mc.ItemStack, enchantmentId: string): number {
+	const enchantable = item.getComponent(mc.ItemComponentTypes.Enchantable);
+	return enchantable?.getEnchantment(enchantmentId)?.level ?? 0;
 }
 
 function readSlotDurability(player: mc.Player, slotIndex: number) {
@@ -63,7 +82,7 @@ export function flushPendingDamage(player: mc.Player, slotIndex: number): boolea
 		durability.damage = Math.min(durability.maxDurability, durability.damage + pending);
 		container.setItem(slotIndex, item);
 
-		player.setDynamicProperty(PENDING_PROP, undefined);
+		clearPendingDamage(player);
 		return true;
 	} catch {
 		return false;

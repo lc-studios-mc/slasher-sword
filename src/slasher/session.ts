@@ -5,7 +5,13 @@ import { ItemSession, registerItemSession } from "@/lib/item_session";
 import * as vec3 from "@/lib/vec3";
 import * as mc from "@minecraft/server";
 import { getOrCreateChargeState } from "./charge";
-import { FLUSH_IDLE_TICKS, flushPendingDamage, isBroken } from "./durability";
+import {
+	clearPendingDamage,
+	FLUSH_IDLE_TICKS,
+	flushPendingDamage,
+	getEnchantmentLevel,
+	isBroken,
+} from "./durability";
 import { ActionName, SLASHER_TYPE_ID, StateName } from "./shared";
 import { IdleState } from "./states/idle";
 import { SawFinishState, SawLoopState } from "./states/saw";
@@ -85,7 +91,13 @@ export class SlasherSession extends ItemSession {
 
 	override kill() {
 		// Best effort; whatever doesn't land stays on the player for the next slasher
-		flushPendingDamage(this.player, this.slotIndex);
+		if (flushPendingDamage(this.player, this.slotIndex)) return;
+
+		// If the slasher vanished on death, its debt goes with it
+		const isAlive = !!this.player.getComponent(mc.EntityComponentTypes.Health)?.currentValue;
+		if (!isAlive && getEnchantmentLevel(this.itemStack, "vanishing") > 0) {
+			clearPendingDamage(this.player);
+		}
 	}
 
 	isBroken(): boolean {

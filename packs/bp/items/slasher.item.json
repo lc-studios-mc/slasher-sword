@@ -24,6 +24,10 @@
 				},
 				"max_durability": 900
 			},
+			"minecraft:enchantable": {
+				"slot": "shield",
+				"value": 14
+			},
 			"minecraft:repairable": {
 				"repair_items": [
 					{
