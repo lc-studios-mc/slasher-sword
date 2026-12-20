@@ -3,13 +3,19 @@
 	"render_controllers": {
 		"controller.render.slasher.slasher.fp": {
 			"geometry": "Geometry.slasher.fp",
-			"materials": [{ "*": "Material.slasher" }],
-			"textures": ["Texture.slasher"]
+			"materials": [
+				{ "*": "v.is_enchanted ? Material.enchanted : Material.slasher" },
+				{ "slasher_core": "v.is_enchanted ? Material.enchanted_core : Material.slasher" }
+			],
+			"textures": ["Texture.slasher", "Texture.enchanted"]
 		},
 		"controller.render.slasher.slasher.tp": {
 			"geometry": "Geometry.slasher.tp",
-			"materials": [{ "*": "Material.slasher" }],
-			"textures": ["Texture.slasher"]
+			"materials": [
+				{ "*": "v.is_enchanted ? Material.enchanted : Material.slasher" },
+				{ "slasher_core": "v.is_enchanted ? Material.enchanted_core : Material.slasher" }
+			],
+			"textures": ["Texture.slasher", "Texture.enchanted"]
 		}
 	}
 }
